@@ -1,6 +1,8 @@
+# Function naming
+
 - Стандартная форма записи - с нижними подчёркиваниями  
 `function_name`  
 - У подфункции камелкейсом обозначается родитель, также выделяется нижним подчёркиванием  
 `_functionName___subfunction_name`  
 - У под-подфункций степень вложенности влияет на количество подчёркиваний перед названием  
-`__subfunctionName___subsubfunction_name
+`__subfunctionName___subsubfunction_name`
