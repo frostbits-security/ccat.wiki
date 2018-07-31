@@ -1,8 +1,8 @@
 # Function naming
 
-- Стандартная форма записи - с нижними подчёркиваниями  
+- Standart name type - words are separated by underscores  
 `function_name`  
-- У подфункции камелкейсом обозначается родитель, также выделяется нижним подчёркиванием  
+- When naming subfuction, mark it with underscore and parent function name in camelcase    
 `_functionName___subfunction_name`  
-- У под-подфункций степень вложенности влияет на количество подчёркиваний перед названием  
+- Quantity of undersores determines nesting level of subfunction. Ex: 2 for sub-subfunction  
 `__subfunctionName___subsubfunction_name`
