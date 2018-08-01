@@ -54,6 +54,8 @@
 - Проверка настроек RADIUS, TACACAS
 - OSPF, EGRP
 - HSRP
+- NTP + NTP Authentication
+> Accurate and reliable time is required for syslog purposes, such as during forensic investigations of potential attacks, as well as for successful VPN connectivity when depending on certificates for Phase 1 authentication. 
 
 Can we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
