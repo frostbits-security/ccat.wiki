@@ -54,3 +54,8 @@
 - Проверка настроек RADIUS, TACACAS
 - OSPF, EGRP
 - HSRP
+
+Can we add that?  
+  - Buffer Overflow: Detection and Correction of Redzone Corruption  
+  - Memory Leak Detector
+
