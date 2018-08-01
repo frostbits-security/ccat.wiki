@@ -51,13 +51,17 @@
 
 # Future tasks
 
-- Проверка настроек RADIUS, TACACAS
+- Проверка настроек TACACAS  
+  - `enable secret`
+  - Command Accounting 
+- Проверка настроек RADIUS
 - OSPF, EGRP
 - HSRP
 - NTP + NTP Authentication
-> Accurate and reliable time is required for syslog purposes, such as during forensic investigations of potential attacks, as well as for successful VPN connectivity when depending on certificates for Phase 1 authentication. 
+> Accurate and reliable time is required for syslog purposes, such as during forensic investigations of potential attacks, as well as for successful VPN connectivity when depending on certificates for Phase 1 authentication.
+-  ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
 
-Can we add that?  
+Should we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
   - Memory Leak Detector
 
