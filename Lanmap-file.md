@@ -11,4 +11,4 @@ critical_area: &ensp;&ensp;&ensp;&ensp;12,2,5
 unknown_area: &ensp;&ensp;322,332,42  
 trusted_area: &ensp;&ensp;&ensp;&ensp;133,433,102  
 
-* возможнность указать default area, для vlan присутстующих в конфигах, но не описанных в списке зон. По умолчанию они заносятся в самую "опасную" зону  *
+*It is also possible to add default area, for vlans that exists in conf files, but didn't describe in list of areas. This vlans will include in "dangerous" area by default.*
