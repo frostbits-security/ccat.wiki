@@ -55,13 +55,22 @@
   - `enable secret`
   - Command Accounting 
 - Проверка настроек RADIUS
-- OSPF, EGRP
-- HSRP
 - NTP + NTP Authentication
-> Accurate and reliable time is required for syslog purposes, such as during forensic investigations of potential attacks, as well as for successful VPN connectivity when depending on certificates for Phase 1 authentication.
--  ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
+- Проверка настроек SNMP + легкий брут сообщества
+- ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
+- ARP Proxy - потенциально опасно (варнинг)
 
 Should we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
   - Memory Leak Detector
 
+# Future tasks 2. Router's checks
+
+- OSPF, EGRP
+  - Routing Protocol Authentication and Verification with Message Digest 5
+- HSRP
+  - use MD5 authentication
+- BGP security features
+  - TTL-based Security Protections
+  - BGP Peer Authentication with MD5 (not password 7)
+  - maximum-prefix ? (warning)
