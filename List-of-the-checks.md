@@ -13,13 +13,9 @@ Why is bad
 - Maintenance Operation Protocol (MOP)
 - Link Layer Discovery Protocol
 
-### Privilege separation:
+### Privilege separation
 
-User EXEC — user mode; по дефолту имеет «1» уровень привилегий;  
-Privileged EXEC — привилегированый режим; имеет наивысший — «15» уровень привилегий;  
-Global configuration — режим глобальной конфигурации;  
-
-У Cisco всего есть 16 уровней привилегий — по нумерации от 0 до 15. Уровень «1» — дефолтный пользовательский, уровень «15» — высший привилегированный (полные права доступа).  
+Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and «15» level is highest administrator's rights. The number of users with privilege level 15 must be kept to a minimum.
 
 * Назначение пользователю уровня привилегий:  
 `username user2 privilege 2 secret cisco`
@@ -33,9 +29,6 @@ Global configuration — режим глобальной конфигураци�
 
 * Задание пароля для входа в привилегированный режим 2 уровня:  
 `enable secret level 2 ciscocisco`  
-
-
-
 
 ### AAA модель:
 
