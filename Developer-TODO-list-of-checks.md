@@ -1,5 +1,5 @@
 - [ ] Firmware version    
-- [ ] Web interface  
+- [ ] Unused services  
 - [ ] Priveleges  
 - [ ] AAA model  
 - [ ] SSH/telnet  
