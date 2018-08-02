@@ -1,9 +1,9 @@
-- [ ] Firmware version    
+- [x] Firmware version    
 - [ ] Unused services  
 - [ ] Priveleges  
 - [ ] AAA model  
-- [ ] SSH/telnet  
-- [ ] Password types and security  
+- [x] SSH/telnet  
+- [x] Password types and security  
 - [x] DHCP snooping  
 - [ ] arp inspection  
 - [ ] source guard  
