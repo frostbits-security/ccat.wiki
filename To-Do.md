@@ -51,7 +51,7 @@
 
 # Future tasks
 
-- Проверка настроек TACACAS  
+- Проверка настроек TACACS  
   - `enable secret`
   - Command Accounting 
 - Проверка настроек RADIUS
