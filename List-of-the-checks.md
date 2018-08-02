@@ -1,8 +1,17 @@
-### Версия прошивки  
-Старые прошивки = плохо
+### Firmware version
 
-### Вебморда
-Она по http = плохо
+Why old IOS is bad
+How we check the version
+
+### Unused services 
+Why is bad
+
+- Http service
+- Smart install
+- Finger service
+- Bootstrap protocol
+- Maintenance Operation Protocol (MOP)
+- Link Layer Discovery Protocol
 
 ### Разграничение привелегий:
 
