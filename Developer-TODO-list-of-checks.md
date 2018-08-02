@@ -1,4 +1,4 @@
-- [x] Firmware version    
+- [ ] Firmware version    
 - [ ] Unused services  
 - [ ] Priveleges  
 - [ ] AAA model  
