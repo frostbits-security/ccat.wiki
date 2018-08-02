@@ -3,7 +3,7 @@
 Why old IOS is bad
 How we check the version
 
-### Unused services 
+### Unused services (potentially dangerous)
 Why is bad
 
 - Http service
@@ -13,9 +13,9 @@ Why is bad
 - Maintenance Operation Protocol (MOP)
 - Link Layer Discovery Protocol
 
-### Разграничение привелегий:
+### Privilege separation:
 
-User EXEC — пользовательский режим; по дефолту имеет «1» уровень привилегий;  
+User EXEC — user mode; по дефолту имеет «1» уровень привилегий;  
 Privileged EXEC — привилегированый режим; имеет наивысший — «15» уровень привилегий;  
 Global configuration — режим глобальной конфигурации;  
 
