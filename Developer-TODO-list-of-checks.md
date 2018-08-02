@@ -19,6 +19,3 @@
 - [ ] STP  
 - [ ] CDP  
 - [ ] syslog  
-- [ ] HSRP   
-- [ ] EIGRP  
-- [ ] OSPF
