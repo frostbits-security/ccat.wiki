@@ -1,11 +1,12 @@
 ### Firmware version
+Older versions of IOS may contain vulnerabilities.  
+API or check by list
 
-Why old IOS is bad
-How we check the version
+### Unused services
+Some of these service can be used by attackers.  
+Tool check if service is disabled and if is not is warning generated.
 
-### Unused services (potentially dangerous)
-Why is bad
-
+List of potentially dangerous services:
 - Http service
 - Smart install
 - Finger service
@@ -15,22 +16,25 @@ Why is bad
 
 ### Privilege separation
 
-Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and «15» level is highest administrator's rights. The number of users with privilege level 15 must be kept to a minimum.
+Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and «15» level is highest administrator's rights.  
+The number of users with privilege level 15 must be kept to a minimum.
 
-* Назначение пользователю уровня привилегий:  
+* User2 have 2 level's privilege:  
 `username user2 privilege 2 secret cisco`
 
-* Задание соответствия между командами и уровнем привилегий:  
+* Assign a match between commands and the privilege level:  
 `privilege exec level 2 configure`  
 `privilege exec level 2 configure t`  
 `privilege configure level 2 interface`  
 `privilege interface level 2 shutdown`  
 `privilege interface level 2 ip address`  
 
-* Задание пароля для входа в привилегированный режим 2 уровня:  
+* Setting the password for entering the privileged mode of the 2 level:  
 `enable secret level 2 ciscocisco`  
 
-### AAA модель:
+### AAA:
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * Настройка AAA  
 `aaa new-model`  
@@ -44,10 +48,9 @@ Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's p
 * Настроить ограничение количества попыток подключения, когда после определенного предела система заблокирует пользователя:  
 `aaa local authentication attempts max-fail 5`  
 
-
-
-
 ### SSH/telnet:  
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * Создание пары ключей (длина от 768 до 4096):  
 `crypto key generate rsa modulus 1024`  
@@ -93,10 +96,9 @@ Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's p
 `line vty 0 4`  
 ` access-class 11 out`  
 
-
-
-
 ### "Виды" паролей - какой тип, что обозначает. Какой безопасностью обладает:  
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * Пользовательские пароли:  
 Пользовательские пароли в конфигурационных файлах Cisco IOS зашифровано с помощью алгоритма, который является очень слабым по современным стандартам криптографии.  
@@ -144,6 +146,8 @@ Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's p
 
 
 ### Работа с dhcp snooping
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * описание  
 фича предотвращает использование DHCP серверов на недоверенных интерфейсах, помогает бороться с MITM и DHCP starvation
@@ -156,6 +160,8 @@ Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's p
 
 
 ### Защиты от arp spoofing
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * arp inspection
 	- описание  
@@ -174,6 +180,8 @@ Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's p
 
 
 ### Port-security
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * описание  
 фича позволяет защищаться от атаки DHCP starvation (переполнение пула ip)
@@ -186,6 +194,8 @@ Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's p
 
 
 ### Настройка vlan'ов
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * native vlan
 	- описание  
@@ -215,6 +225,8 @@ vlan hopping - атака, позволяющая злоумышленнику �
 
 
 ### best pratice по vlan/arp/dhcp
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * использовать arp inspection и source guard в связке с dhcp snooping
 * адекватно разделять сеть на vlan'ы
@@ -223,6 +235,8 @@ vlan hopping - атака, позволяющая злоумышленнику �
 
 
 ### IPv6 First Hop Security
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 [Cisco wiki](http://docwiki.cisco.com/wiki/FHS)  
 
@@ -290,6 +304,8 @@ Network Discovery (IPv6 ARP) Inspection + RA guard + IPv6 address gleaning
 
 
 ### Фичи
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
 
 * VTP (default, global)
 Cлужит для работы(создание, удаление) VLANов.Сервер может 
