@@ -1,6 +1,6 @@
 ### Firmware version
 Older versions of IOS may contain vulnerabilities.  
-API or check by list
+TO DO: Add support of https://github.com/CiscoPSIRT/openVulnAPI
 
 ### Unused services
 Some of these service can be used by attackers.  
