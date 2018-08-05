@@ -15,4 +15,4 @@ Basically, a JSON file with vlan numbers, supports ranges like "15-20" (inclusiv
 } 
 ```
 
-*It is also possible to add default area, for vlans that exists in conf files, but didn't describe in list of areas. This vlans will include in "dangerous" area by default.*
+*Vlans that are existing in configs, but not mentioned in Lanmap are assigned to "unknown area" by default*
