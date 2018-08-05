@@ -4,11 +4,15 @@ Lanmap file describes the level of trust/criticality of the switch's interfaces.
 
 
 ### Syntax: 
+ 
+Basically, a JSON file with vlan numbers, supports ranges like "10-15" (inclusive)
 
-Include the id of vlan's in area.
-
-critical_area: &ensp;&ensp;&ensp;&ensp;12,2,5  
-unknown_area: &ensp;&ensp;322,332,42  
-trusted_area: &ensp;&ensp;&ensp;&ensp;133,433,102  
+```json
+{
+	"critical_area": [1,5,7],
+	"unknown_area": [3,"15-20",2,4],
+	"trusted_area": [8,9,10]
+} 
+```
 
 *It is also possible to add default area, for vlans that exists in conf files, but didn't describe in list of areas. This vlans will include in "dangerous" area by default.*
