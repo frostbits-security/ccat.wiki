@@ -1,4 +1,4 @@
-Lanmap file describes the level of trust/criticality of the switch's interfaces.
+Vlanmap file describes the level of trust/criticality of the switch's interfaces.
 
 *How to calculate level of trust/criticality: its depends on location, availability of firewalls in the network, version of the iOS device, if it is customers network or managment vlan. The critical area should have high security settings while the trusted area should not*
 
@@ -15,4 +15,4 @@ Basically, a JSON file with vlan numbers, supports ranges like "15-20" (inclusiv
 } 
 ```
 
-*Vlans that are existing in configs, but not mentioned in Lanmap are assigned to "unknown area" by default*
+*Vlans that are existing in configs, but not mentioned in Vlanmap are assigned to "unknown area" by default*
