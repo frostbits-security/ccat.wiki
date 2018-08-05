@@ -74,3 +74,4 @@ Should we add that?
   - TTL-based Security Protections
   - BGP Peer Authentication with MD5 (not password 7)
   - maximum-prefix ? (warning)
+- [Cisco openVulnAPI](https://github.com/CiscoPSIRT/openVulnAPI/tree/master/openVulnQuery)
