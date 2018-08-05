@@ -5,7 +5,7 @@ Lanmap file describes the level of trust/criticality of the switch's interfaces.
 
 ### Syntax: 
  
-Basically, a JSON file with vlan numbers, supports ranges like "10-15" (inclusive)
+Basically, a JSON file with vlan numbers, supports ranges like "15-20" (inclusive)
 
 ```json
 {
