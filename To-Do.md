@@ -1,5 +1,4 @@
-# Current tasks
-
+# Global roadmap:  
 - [x] доделать парсинг  
 - [ ] документация
 	- [ ] задокументировать каждую функцию - что делает, что принимает на ввод, что выводит 
@@ -8,23 +7,6 @@
 - [ ] пихнуть все проверки в одну папку  
 - [ ] унифицировать вывод  
 - [ ] унифицировать принты  
-- [ ] дальше делать проверки  
-
-## Result view
-
-Вывод проверки в принт: 
-```
-['check_name',severity(int),'message','best practice']
-```
-
-Цвета результов проверок
-
-`0` - bad (red)  
-`1` - warning (yellow)  
-`2` - good (green)  
-
-# Global roadmap:  
-
 - [ ] Проверки без `vlanmap`
 	- [ ] global options
 - [ ] Проверки c `vlanmap` 
@@ -75,3 +57,16 @@ Should we add that?
   - BGP Peer Authentication with MD5 (not password 7)
   - maximum-prefix ? (warning)
 - [Cisco openVulnAPI](https://github.com/CiscoPSIRT/openVulnAPI/tree/master/openVulnQuery)
+
+## Result view
+
+Вывод проверки в принт: 
+```
+['check_name',severity(int),'message','best practice']
+```
+
+Цвета результов проверок
+
+`0` - bad (red)  
+`1` - warning (yellow)  
+`2` - good (green)  
