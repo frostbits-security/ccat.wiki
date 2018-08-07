@@ -4,9 +4,30 @@
 	- [ ] задокументировать каждую функцию - что делает, что принимает на ввод, что выводит 
 	- [ ] задокументировать содерижимое функции. Какая логика внутри
 - [x] сделать список проверок   
-- [ ] пихнуть все проверки в одну папку  
-- [ ] унифицировать вывод  
-- [ ] унифицировать принты  
+- [x] пихнуть все проверки в одну папку  
+- [x] унифицировать вывод  
+- [ ] унифицировать принты
+- [ ] запилить проверки из списка:
+  - [ ] Firmware version    
+  - [ ] Unused services  
+  - [x] Priveleges  
+  - [?] AAA model  
+  - [x] SSH/telnet  
+  - [x] Password types and security  
+  - [?] DHCP snooping  
+  - [ ] arp inspection  
+  - [ ] source guard  
+  - [ ] Port-security 
+  - [ ] VLAN settings  
+  - [ ] RA guard  
+  - [ ] IPv6 packet fragmentation  
+  - [ ] IPv6 snooping  
+  - [ ] IPv6 source guard  
+  - [x] VTP  
+  - [x] DTP  
+  - [x] Storm-control  
+  - [x] STP  
+  - [x] CDP  
 - [ ] Проверки без `vlanmap`
 	- [ ] global options
 - [ ] Проверки c `vlanmap` 
@@ -41,6 +62,8 @@
 - Проверка настроек SNMP + легкий брут сообщества
 - ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
 - ARP Proxy - потенциально опасно (варнинг)
+- [ ] syslog  
+
 
 Should we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
