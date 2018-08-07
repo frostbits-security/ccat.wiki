@@ -48,7 +48,7 @@
   - [ ] Maintenance Operation Protocol (MOP)
   - [ ] `no service config` (stop get config from network during startup)
   - [ ] Link Layer Discovery Protocol
-- [ ] Html отчеты
+- [x] Html отчеты
 
 # Future tasks
 - [ ] Проверка прошивки/устройства в ExploitDB API  
