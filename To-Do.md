@@ -19,10 +19,11 @@
   - [ ] source guard  
   - [ ] Port-security 
   - [ ] VLAN settings  
-  - [ ] RA guard  
-  - [ ] IPv6 packet fragmentation  
-  - [ ] IPv6 snooping  
-  - [ ] IPv6 source guard  
+  - [ ] Проверки с IPv6 L2
+    - [ ] IPv6 packet fragmentation  
+    - [ ] IPv6 snooping  
+    - [ ] IPv6 source guard 
+    - [ ] RA guard 
   - [x] VTP  
   - [x] DTP  
   - [x] Storm-control  
@@ -35,7 +36,6 @@
 - [ ] Вывод результата
 	- [ ] Результат проверок оценивается по шкале [1,2,3]
 	- [ ] Цветной вывод результата (good, warning, bad) 
-- [ ] Проверки с IPv6 L2
 - [ ] Обернуть в установщик (setup.py)  
 - [ ] Опции, зависимые от версии прошивки
 - [ ] Система оценки результата   
