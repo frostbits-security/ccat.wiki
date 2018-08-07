@@ -33,9 +33,6 @@
 	- [ ] Результат проверок оценивается по шкале [1,2,3]
 	- [ ] Цветной вывод результата (good, warning, bad) 
 - [ ] Проверки с IPv6 L2
-- [ ] Баннер  
-- [ ] Брут паролей   
-- [ ] Проверка прошивки/устройства в ExploitDB API  
 - [ ] Обернуть в установщик (setup.py)  
 - [ ] Опции, зависимые от версии прошивки
 - [ ] Система оценки результата   
@@ -48,9 +45,12 @@
   - [ ] Maintenance Operation Protocol (MOP)
   - [ ] `no service config` (stop get config from network during startup)
   - [ ] Link Layer Discovery Protocol
+- [ ] Html отчеты
 
 # Future tasks
-
+- [ ] Проверка прошивки/устройства в ExploitDB API  
+- [ ] Баннер  
+- [ ] Брут паролей   
 - Проверка настроек TACACS  
   - `enable secret`
   - Command Accounting 
