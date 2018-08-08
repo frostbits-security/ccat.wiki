@@ -83,9 +83,13 @@ Should we add that?
 
 ## Result view
 
-Вывод проверки в принт: 
+Вывод проверки в консоль: 
 ```
-['check_name',severity(int),'message','best practice']
+['check_name','status']
+```
+Вывод проверки в html: 
+```
+['check_name','status','best practice']
 ```
 
 Цвета результов проверок
