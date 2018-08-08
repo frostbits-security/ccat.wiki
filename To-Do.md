@@ -42,9 +42,9 @@
 - [ ] Парсинг описания вланов по словарю с попыткой автоматом назначить критичность 
 - [ ] Check if unused services are disabled  
   *Необходимо проверить, что из этого выкл. по умолчанию в новых версиях и тогда просто выводить ворнинг о том, что возможно используется. Или самим чекать версию и вывадить правильные алерты*
-  - [ ] Smart install
-  - [ ] Finger service
-  - [ ] Bootstrap Protocol
+  - [x] Smart install
+  - [x] Finger service
+  - [x] Bootstrap Protocol
   - [ ] Maintenance Operation Protocol (MOP)
   - [ ] `no service config` (stop get config from network during startup)
   - [ ] Link Layer Discovery Protocol
