@@ -14,7 +14,7 @@
   - [?] AAA model  
   - [x] SSH/telnet  
   - [x] Password types and security  
-  - [?] DHCP snooping  
+  - [x] DHCP snooping  
   - [ ] arp inspection  
   - [ ] source guard  
   - [ ] Port-security 
