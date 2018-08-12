@@ -46,7 +46,7 @@
   - [x] Finger service
   - [x] Bootstrap Protocol
   - [ ] Maintenance Operation Protocol (MOP)
-  - [ ] `no service config` (stop get config from network during startup)
+  - [x] `no service config` (stop get config from network during startup)
   - [ ] Link Layer Discovery Protocol
 - [x] Html отчеты
 
@@ -83,16 +83,16 @@ Should we add that?
 
 ## Result view
 
-Вывод проверки в консоль: 
+Output to console: 
 ```
 ['check_name','status']
 ```
-Вывод проверки в html: 
+Output to html: 
 ```
 ['check_name','status','best practice']
 ```
 
-Цвета результов проверок
+Checks result colors
 
 `0` - bad (red)  
 `1` - warning (yellow)  
