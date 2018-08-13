@@ -29,8 +29,8 @@
   - [x] Storm-control  
   - [x] STP  
   - [x] CDP  
-- [ ] Проверки без `vlanmap`
-	- [ ] global options
+- [x] Проверки без `vlanmap`
+	- [x] global options
 - [ ] Проверки c `vlanmap` 
 	- [ ] ?
 - [x] Вывод результата
