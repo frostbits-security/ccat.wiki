@@ -17,7 +17,7 @@
   - [x] DHCP snooping  
   - [ ] arp inspection  
   - [ ] source guard  
-  - [ ] Port-security 
+  - [x] Port-security 
   - [ ] VLAN settings  
   - [ ] Проверки с IPv6 L2
     - [ ] IPv6 packet fragmentation  
