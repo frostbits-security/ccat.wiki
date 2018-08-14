@@ -11,7 +11,7 @@ List of potentially dangerous services:
 - Smart install
 - Finger service
 - Bootstrap protocol
-- Maintenance Operation Protocol (MOP)
+- Maintenance Operation Protocol (MOP) (L3 switches)
 - Link Layer Discovery Protocol
 
 ### Privilege separation
