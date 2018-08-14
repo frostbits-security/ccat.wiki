@@ -8,8 +8,8 @@
 - [x] унифицировать вывод  
 - [x] унифицировать принты
 - [ ] запилить проверки из списка:
-  - [ ] Firmware version    
-  - [ ] Unused services  
+  - [x] Firmware version    
+  - [x] Unused services  
   - [x] Priveleges  
   - [?] AAA model  
   - [x] SSH/telnet  
