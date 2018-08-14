@@ -24,7 +24,7 @@
     - [ ] IPv6 snooping  
     - [ ] IPv6 source guard 
     - [ ] RA guard 
-  - [x] VTP  
+  - [ ] VTP  
   - [x] DTP  
   - [x] Storm-control  
   - [x] STP  
