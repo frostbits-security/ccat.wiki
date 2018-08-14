@@ -239,6 +239,7 @@ vlan hopping - атака, позволяющая злоумышленнику �
 3) What exactly we checks (and how)?
 
 [Cisco wiki](http://docwiki.cisco.com/wiki/FHS)  
+[Detailed docs](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_fhsec/configuration/15-s/ip6f-15-s-book.html)
 
 * RA guard  
 Router Advertisement - DHCP для IPv6  
