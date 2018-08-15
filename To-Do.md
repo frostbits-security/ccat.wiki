@@ -19,11 +19,13 @@
   - [ ] source guard  
   - [x] Port-security 
   - [ ] VLAN settings  
-  - [ ] Проверки с IPv6 L2
-    - [!] IPv6 packet fragmentation  
-    - [ ] IPv6 snooping  
-    - [ ] IPv6 source guard 
+  - [ ] Проверки с IPv6 L2  
+      [ ! ] packet fragmentation  
+    - [ ] snooping  
+    - [ ] source guard
+    - [ ] destination guard 
     - [ ] RA guard 
+    - [ ] DHCPv6 guard
   - [ ] VTP  
   - [x] DTP  
   - [x] Storm-control  
