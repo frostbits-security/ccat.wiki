@@ -16,7 +16,7 @@
   - [x] Password types and security  
   - [x] DHCP snooping  
   - [x] arp inspection  
-  - [ ] source guard  
+  - [x] source guard  
   - [x] Port-security 
   - [ ] VLAN settings  
   - [ ] Проверки с IPv6 L2  
