@@ -65,6 +65,7 @@
 - ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
 - ARP Proxy - потенциально опасно (варнинг)
 - [ ] syslog  
+- ipv6 bad policies
 
 
 Should we add that?  
