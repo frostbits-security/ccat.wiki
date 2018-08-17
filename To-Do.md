@@ -15,7 +15,7 @@
   - [x] SSH/telnet  
   - [x] Password types and security  
   - [x] DHCP snooping  
-  - [ ] arp inspection  
+  - [x] arp inspection  
   - [ ] source guard  
   - [x] Port-security 
   - [ ] VLAN settings  
