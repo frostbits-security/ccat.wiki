@@ -47,7 +47,7 @@
   - [x] Smart install
   - [x] Finger service
   - [x] Bootstrap Protocol
-  - [ ] Maintenance Operation Protocol (MOP)
+  - [x] Maintenance Operation Protocol (MOP)
   - [x] `no service config` (stop get config from network during startup)
   - [ ] Link Layer Discovery Protocol
 - [x] Html отчеты
