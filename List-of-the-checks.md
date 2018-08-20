@@ -32,20 +32,21 @@ The number of users with privilege level 15 must be kept to a minimum.
 * Setting the password for entering the privileged mode of the 2 level:  
 `enable secret level 2 ciscocisco`  
 
-### AAA:
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
+### TO DO: AAA:
+AAA (Authentication Authorization and Accounting) is authentication and event system built into the Cisco IOS that provide users secure remote access to Cisco devices.
 
-* Настройка AAA  
+Tool check if service is enabled and do some configuration checks.
+
+* Check AAA for enable  
 `aaa new-model`  
 `aaa authentication login default local`  
 `aaa authorization exec default local`  
 
-* Назначение списка пользователю:  
+* Include user in attribute list:  
 `username xguru secret xguru`  
 `username xguru aaa attribute list CLI`  
 
-* Настроить ограничение количества попыток подключения, когда после определенного предела система заблокирует пользователя:  
+* Restrict the number of connection attempts, after a certain limit, the system blocks the user:  
 `aaa local authentication attempts max-fail 5`  
 
 ### SSH/telnet:  
