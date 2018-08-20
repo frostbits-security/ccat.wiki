@@ -26,7 +26,7 @@
     - [ ] destination guard 
     - [ ] RA guard 
     - [ ] DHCPv6 guard
-  - [ ] VTP  
+  - [x] VTP  
   - [x] DTP  
   - [x] Storm-control  
   - [x] STP  
