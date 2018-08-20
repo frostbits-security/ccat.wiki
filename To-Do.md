@@ -66,7 +66,7 @@
 - ARP Proxy - потенциально опасно (варнинг)
 - [ ] syslog  
 - ipv6 bad policies
-
+- автоматически заменять настройки на безопасные
 
 Should we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
