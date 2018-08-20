@@ -35,8 +35,9 @@ The number of users with privilege level 15 must be kept to a minimum.
 ### TO DO: AAA:
 AAA (Authentication Authorization and Accounting) is authentication and event system built into the Cisco IOS that provide users secure remote access to Cisco devices.
 
-Tool check if service is enabled and do some configuration checks.
+Tool check if AAA is enabled and do some configuration checks related to authentication method.
 
+#### AAA local
 * Check AAA for enable  
 `aaa new-model`  
 `aaa authentication login default local`  
@@ -48,6 +49,45 @@ Tool check if service is enabled and do some configuration checks.
 
 * Restrict the number of connection attempts, after a certain limit, the system blocks the user:  
 `aaa local authentication attempts max-fail 5`  
+
+##### Password cheks
+Tool check what type of encryption used for password storage on device. There are 4 types of password encryption, one type is Vigenere cipher and one type is password in clear text. 
+It is recommended to use strong encryption for password storage because of risk that configuration files can be stolen from tftp-server or got in another malicious way.
+
+* Пароль на консоль:  
+`line console 0`  
+` password MyPassword`  
+` login`  
+
+* Пароль на Telnet и SSH:  
+`line vty 0 4`  
+` password MyPassword`  
+` login`  
+
+* Пароль на привилегированный режим:  
+`enable password MyEnablePassword`  
+ или  
+`enable secret SecretPassword`  
+
+* Задание минимальной длины пароля:  
+`security passwords min-length 6`  
+
+* Хранение паролей в виде хеша:  
+`service password-encryption`  
+
+* Отключение функции восстановления пароля:  
+`no service password-recovery`  
+
+* Задание количества разрешенных неудачных попыток логина в минуту. При превышении будет сгенерировано лог-сообщение:  
+`security authentication failure rate 3 log`  
+
+* Задержка между попытками подключения (по умолчанию 1 секунда):  
+`login delay <sec>`  
+
+* Логирование попыток подключения:  
+`login on-failure log [every <login-attempts>]`  
+`login on-success log [every <login-attempts>]`    
+
 
 ### SSH/telnet:  
 2) What is it? Why is dangerous?
@@ -97,53 +137,6 @@ Tool check if service is enabled and do some configuration checks.
 `line vty 0 4`  
 ` access-class 11 out`  
 
-### "Виды" паролей - какой тип, что обозначает. Какой безопасностью обладает:  
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-
-* Пользовательские пароли:  
-Пользовательские пароли в конфигурационных файлах Cisco IOS зашифровано с помощью алгоритма, который является очень слабым по современным стандартам криптографии.  
-
-* Пароли Enable Secret:  
-Пароли enable secret закодированы с использованием алгоритма MD5.  
-
-* Другие пароли:  
-Почти все пароли и другие строки аутентификации пользователей в конфигурационных файлах закодированы слабым, обратимым алгоритмом, использованным для пользовательских паролей.  
-
-
-* Пароль на консоль:  
-`line console 0`  
-` password MyPassword`  
-` login`  
-
-* Пароль на Telnet и SSH:  
-`line vty 0 4`  
-` password MyPassword`  
-` login`  
-
-* Пароль на привилегированный режим:  
-`enable password MyEnablePassword`  
- или  
-`enable secret SecretPassword`  
-
-* Задание минимальной длины пароля:  
-`security passwords min-length 6`  
-
-* Хранение паролей в виде хеша:  
-`service password-encryption`  
-
-* Отключение функции восстановления пароля:  
-`no service password-recovery`  
-
-* Задание количества разрешенных неудачных попыток логина в минуту. При превышении будет сгенерировано лог-сообщение:  
-`security authentication failure rate 3 log`  
-
-* Задержка между попытками подключения (по умолчанию 1 секунда):  
-`login delay <sec>`  
-
-* Логирование попыток подключения:  
-`login on-failure log [every <login-attempts>]`  
-`login on-success log [every <login-attempts>]`    
 
 
 ### Работа с dhcp snooping
