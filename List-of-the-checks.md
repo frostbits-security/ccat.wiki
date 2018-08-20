@@ -12,7 +12,6 @@ List of potentially dangerous services:
 - Finger service
 - Bootstrap protocol
 - Maintenance Operation Protocol (MOP) (L3 switches)
-- Link Layer Discovery Protocol
 
 ### Privilege separation
 
@@ -139,7 +138,7 @@ It is recommended to use strong encryption for password storage because of risk 
 
 
 
-### Работа с dhcp snooping
+### DHCP snooping
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
@@ -153,7 +152,7 @@ It is recommended to use strong encryption for password storage because of risk 
 `(config)#ip dhcp snooping` - включение dhcp snooping глобально  
 
 
-### Защиты от arp spoofing
+### Defense from arp spoofing
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
@@ -187,7 +186,7 @@ It is recommended to use strong encryption for password storage because of risk 
 `(config-if)#switchport port-security mac-address sticky` - порт запоминает разрешённые mac адреса  
 
 
-### Настройка vlan'ов
+### Vlans settings
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
@@ -218,7 +217,7 @@ vlan hopping - атака, позволяющая злоумышленнику �
 `(config)#vlan dot1q tag native` - тегирование native vlan
 
 
-### best pratice по vlan/arp/dhcp
+### Best pratice of vlan/arp/dhcp
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
@@ -297,31 +296,41 @@ Network Discovery (IPv6 ARP) Inspection + RA guard + IPv6 address gleaning
 `(config)# ipv6 source-guard policy SG`  
 `(config)# ipv6 source-guard attach-policy SG`  
 
-
-### Фичи
+### VTP (default, global)
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
-* VTP (default, global)
 Cлужит для работы(создание, удаление) VLANов.Сервер может 
 распространять информацию о содержащихся в его базе VLANах 
 клиентам.По умолчанию switch является сервером, при этом в конфиге
 информации об этом нет. Если включено, то
 требуется создание vtp domain, password (отсутствует упоминание в конфиге;
 mode,domain только в режиме off, transparent)
-* DTP (default, local)
+
+### DTP (default, local)
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
+
 Динамическая настройка транков. Отключение:
 `switchport nonegotiate`
 * Storm-control (local)
 Предотвращение широковещательного шторма.
 Могут быть указаны два параметра: 1-порог, после которого срабатывает storm-control, 2-*приемлемый* уровень. Может быть указан один параметр-число, являющееся количеством приемлемого трафика, выраженным в процентах. 
-* STP (default, global)
+
+### STP (default, global)
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
+
 Устранение/предотвращение петель.
 Защита:
     - The Portfast feature, which disables spanning tree on a
 port.
     - The Root/BPDU guard feature, Loop Guard (предотвращает петли)
-* CDP (default, global/local)
+
+### CDP and LLDP (default, global/local)
+2) What is it? Why is dangerous?
+3) What exactly we checks (and how)?
+
 Информация об устройствах, подключенных к интерфейсам 
 Отключить на интерфейсе:
 `no cdp enable` 
