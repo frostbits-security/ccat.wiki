@@ -68,6 +68,7 @@
 - ipv6 bad policies
 - автоматически заменять настройки на безопасные
 - визуальный граф связей вланов
+- получение списка конфигов по ip
 
 Should we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
