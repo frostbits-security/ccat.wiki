@@ -1,4 +1,3 @@
-# Useful resources of ccat wiki:  
 ### Development related: 
 [Guide on function naming](./Developer-guide)  
 [Main TODO](./To-Do)  
