@@ -28,7 +28,7 @@ The number of users with privilege level 15 must be kept to a minimum.
 `privilege interface level 2 shutdown`  
 `privilege interface level 2 ip address`  
 
-* Setting the password for entering the privileged mode of the 2 level:  
+* Setting the password for enter in the privileged mode of the 2 level:  
 `enable secret level 2 ciscocisco`  
 
 ### TO DO: AAA:
@@ -53,37 +53,37 @@ Tool check if AAA is enabled and do some configuration checks related to authent
 Tool check what type of encryption used for password storage on device. There are 4 types of password encryption, one type is Vigenere cipher and one type is password in clear text. 
 It is recommended to use strong encryption for password storage because of risk that configuration files can be stolen from tftp-server or got in another malicious way.
 
-* Пароль на консоль:  
+* Password for console connection:  
 `line console 0`  
 ` password MyPassword`  
 ` login`  
 
-* Пароль на Telnet и SSH:  
+* Password for Telnet и SSH:  
 `line vty 0 4`  
 ` password MyPassword`  
 ` login`  
 
-* Пароль на привилегированный режим:  
+* Privileged mode password:  
 `enable password MyEnablePassword`  
- или  
+ or  
 `enable secret SecretPassword`  
 
-* Задание минимальной длины пароля:  
+* Password min length:  
 `security passwords min-length 6`  
 
-* Хранение паролей в виде хеша:  
+* Storing password as hash:  
 `service password-encryption`  
 
-* Отключение функции восстановления пароля:  
+* Disable password recovery:  
 `no service password-recovery`  
 
-* Задание количества разрешенных неудачных попыток логина в минуту. При превышении будет сгенерировано лог-сообщение:  
+* Maximum number of failed login attempts per minute. After exceeding the limit log message will generate:  
 `security authentication failure rate 3 log`  
 
-* Задержка между попытками подключения (по умолчанию 1 секунда):  
+* Delay between login attempts (1 sec by default):  
 `login delay <sec>`  
 
-* Логирование попыток подключения:  
+* Enable login attempts log:  
 `login on-failure log [every <login-attempts>]`  
 `login on-success log [every <login-attempts>]`    
 
