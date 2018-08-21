@@ -21,11 +21,11 @@
   - [x] VLAN settings  
   - [ ] Проверки с IPv6 L2  
       [ ! ] packet fragmentation  
-    - [ ] snooping  
-    - [ ] source guard
-    - [ ] destination guard 
-    - [ ] RA guard 
-    - [ ] DHCPv6 guard
+    - [x] snooping  
+    - [x] source guard
+    - [x] destination guard 
+    - [x] RA guard 
+    - [x] DHCPv6 guard
   - [x] VTP  
   - [x] DTP  
   - [x] Storm-control  
@@ -33,8 +33,7 @@
   - [x] CDP  
 - [x] Проверки без `vlanmap`
 	- [x] global options
-- [x] Проверки c `vlanmap` 
-	- [ ] 
+- [x] Проверки c `vlanmap`  
 - [x] Вывод результата
 	- [x] Результат проверок оценивается по шкале [0,1,2]
 	- [x] Цветной вывод результата (good, warning, bad) 
