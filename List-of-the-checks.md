@@ -195,16 +195,16 @@ Feature prevents DHCP starvation (ip address pool overflow)
 
 * native vlan
 	- Description  
-vlan, к которой причисляются все пакеты с портов, на которых явно не указаны vlan и 802.1 пакеты приходящие на trunk  
-пакеты из native vlan, отправляемые через trunk также не сожержат заголовков 802.1q  
-по умолчанию native vlan - vlan 1, можно задать кастомный номер
+all packets from interfaces with no vlan and 802.1 (standart ethernet) packets arriving at 802.1Q trunk are automatically assigned to native vlan  
+native vlan sent through trunk are also sent as 802.1 packets (no 802.1Q headers)  
+by default native vlan is vlan 1, but custom native vlan is possible:
 	- Syntax  
 `(config-if)#switchport trunk native vlan 7`
 * access/trunk  
 	- Description  
 access - порт принимает пакеты 802.1 и отправляет далее по vlan этого порта. 
 trunk - порт принимает пакеты 802.1q, отправляет пакеты в соответствующую vlan, если получен 802.1 пакет - отправляет его в native vlan.
-можно (но не нужно) включать автоматическую настройку порта (dynamic)
+You can set interface to automatically switch between trunk and access (dynamic), but this is very bad security choice
 	- Syntax  
 `(config-if)#switchport access vlan 11`  
 `(config-if)#switchport mode trunk`
