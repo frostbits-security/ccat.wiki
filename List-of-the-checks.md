@@ -257,7 +257,7 @@ complex case
 ```  
 
 * Fragmentation  
-Packet fragmentation [allows bypass of](https://tools.ietf.org/html/draft-gont-v6ops-ra-guard-evasion-01) ra guard  
+Packet fragmentation [allows bypass of ra guard](https://tools.ietf.org/html/draft-gont-v6ops-ra-guard-evasion-01)  
 Below is configuration, that helps to avoid this attack  
 ```
 !
