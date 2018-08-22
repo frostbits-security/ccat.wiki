@@ -142,9 +142,6 @@ It is recommended to use strong encryption for password storage because of risk 
 
 
 ### DHCP snooping
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-
 * Description  
 Feature prevents usage of DHCP servers on untrusted interfaces, helps prevent MITM attacks and DHCP starvation
 Also if DHCP snooping is enabled, switch remembers ip-mac binding
@@ -153,12 +150,10 @@ Also if DHCP snooping is enabled, switch remembers ip-mac binding
 `(config-if)#ip dhcp snooping limit rate 10` - limit client DHCP request rate on untrusted interface  
 `(config)#ip dhcp snooping vlan 13` - enable DHCP snooping for vlan 13  
 `(config)#ip dhcp snooping` - globally enable DHCP snooping  
-
+* Check realization:  
+TODO
 
 ### Defense from arp spoofing
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-
 * arp inspection
 	- Description  
 feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table   
@@ -173,12 +168,10 @@ feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table
 `(config-if)# ip verify source port-security`
 	- without DHCP snooping table  
 `(config)# ip source binding <mac.add.ress> vlan <id> <IP.add.re.ss> interface <name>`
-
+* Check realization:  
+TODO
 
 ### Port-security
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-
 * Description  
 Feature prevents DHCP starvation (ip address pool overflow)
 * Syntax  
@@ -187,12 +180,10 @@ Feature prevents DHCP starvation (ip address pool overflow)
 `(config-if)#switchport port-security violation restrict` - on violation ignore frames from excess mac  
 `(config-if)#switchport port-security violation shutdown` - on violation shutdown interface  
 `(config-if)#switchport port-security mac-address sticky` - interface remembers allowed mac addresses  
-
+* Check realization:  
+TODO
 
 ### Vlans settings
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-
 * native vlan
 	- Description  
 all packets from interfaces with no vlan and 802.1 (standart ethernet) packets arriving at 802.1Q trunk are automatically assigned to native vlan  
@@ -218,12 +209,10 @@ vlan hopping - атака, позволяющая злоумышленнику �
 для защиты от vlan hopping рекомендуется не использовать native vlan, а если очень хочется - хотя бы тегировать его в trunk
 	- Syntax    
 `(config)#vlan dot1q tag native` - тегирование native vlan
-
+* Check realization:  
+TODO
 
 ### Best pratice of vlan/arp/dhcp
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-
 * использовать arp inspection и source guard в связке с dhcp snooping
 * адекватно разделять сеть на vlan'ы
 * статически настраивать режимы trunk/access
@@ -231,9 +220,6 @@ vlan hopping - атака, позволяющая злоумышленнику �
 
 
 ### IPv6 First Hop Security
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-
 [Cisco wiki](http://docwiki.cisco.com/wiki/FHS)  
 [Detailed docs](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_fhsec/configuration/15-s/ip6f-15-s-book.html)
 
@@ -298,6 +284,9 @@ Network Discovery (IPv6 ARP) Inspection + RA guard + IPv6 address gleaning
 аналог ARP inspection
 `(config)# ipv6 source-guard policy SG`  
 `(config)# ipv6 source-guard attach-policy SG`  
+* Check realization:  
+TODO
+
 
 ### VTP (default, global)
 2) What is it? Why is dangerous?
