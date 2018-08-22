@@ -95,46 +95,46 @@ It is recommended to use strong encryption for password storage because of risk 
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
-* Создание пары ключей (длина от 768 до 4096):  
+* Generating RSA keypair (768-4096 bits):  
 `crypto key generate rsa modulus 1024`  
 
-* Включение SSH версии 2:  
+* Turn on SSH version 2:  
 `ip ssh version 2`  
 
-* Настройка VTY:  
+* VTY setup:  
 `line vty 0 4`  
 ` login local`  
 ` transport input ssh`  
 
-* Изменение порта SSH для определенной линии vty:  
+* Changing SSH port for specific vty line:  
 `ip ssh port 2009 rotary 9`  
-* Настройка соответствия vty и rotary:  
+* Setting up vty and rotary mapping:  
 `line vty 4`  
 ` rotary 9`  
 
-* Ограничение числа сессий ssh  
+* Limiting maximum concurrent ssh sessions  
 `ip ssh maxstartups 2`  
 
-* Ограничение времени timeoutá (по-умолчанию 300 секунд)  
+* Limiting ssh timeout (300 seconds by default)  
 `ip ssh time-out 60`  
 
-* Указание интерфейса для всех сессий ssh  
+* Setting an interface for ssh connections  
 `ip ssh source-interface FastEthernet0/1`  
 
-* Включение журналирования событий SSH ip ssh logging events  
+* Turning on SSH logging  
 `ip ssh logging events`  
 
-* Настройка таймаута после которого, независимо от активности, пользователь будет отключен (в минутах):  
+* Setting up connection time limit regargless of activity (in minutes)  
 `line vty 0 15`  
 ` absolute-timeout 10`  
 
-* Для ограничения доступа к маршрутизатору по протоколу telnet можно использовать ACL и применить их к vty.  
-   Например, настроен ACL, который разрешает подключаться к маршрутизатору по telnet только с адреса 4.4.4.4:  
+* To limit telnen access to router we can use ACL and apply it to vty interface.  
+   For example, ACL, allowing telnet connections only from 4.4.4.4:  
 `access-list 10 permit 4.4.4.4`  
 `line vty 0 4`  
 ` access-class 10 in`  
 
-* Подключившись, например, с адреса 4.4.4.4 к маршрутизатору, можно затем из этой сессии инициировать сессию к другому маршрутизатору. Для того чтобы контролировать куда можно подключаться изнутри сессии необходимо настроить ACL в исходящем направлении. Например, подключившись к маршрутизатору, инициировать исходящую сессию можно будет только на адрес 1.1.1.1:  
+* If we are already connected from 4.4.4.4 we can create new session to other router. To control this we need an ACL for outgoing connections. In this example only connection to 1.1.1.1 is possible:  
 `access-list 11 permit 1.1.1.1`  
 `line vty 0 4`  
 ` access-class 11 out`  
@@ -145,14 +145,14 @@ It is recommended to use strong encryption for password storage because of risk 
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
-* описание  
-фича предотвращает использование DHCP серверов на недоверенных интерфейсах, помогает бороться с MITM и DHCP starvation
-также при использовании DHCP snooping, свитч начинает хранить информацию о соответствии mac адресу ip адреса
-* синтаксис  
-`(config-if)#ip dhcp snooping trust` - доверять данному интерфейсу (за ним DHCP сервер)  
-`(config-if)#ip dhcp snooping limit rate 10` - ограничение кол-ва клиентских запросов для недоверенных интерфейсов  
-`(config)#ip dhcp snooping vlan 13` - включение dhcp snooping для vlan 13  
-`(config)#ip dhcp snooping` - включение dhcp snooping глобально  
+* Description  
+Feature prevents usage of DHCP servers on untrusted interfaces, helps prevent MITM attacks and DHCP starvation
+Also if DHCP snooping is enabled, switch remembers ip-mac binding
+* Syntax  
+`(config-if)#ip dhcp snooping trust` - trust this interface (authorized DHCP server is here)  
+`(config-if)#ip dhcp snooping limit rate 10` - limit client DHCP request rate on untrusted interface  
+`(config)#ip dhcp snooping vlan 13` - enable DHCP snooping for vlan 13  
+`(config)#ip dhcp snooping` - globally enable DHCP snooping  
 
 
 ### Defense from arp spoofing
@@ -160,18 +160,18 @@ It is recommended to use strong encryption for password storage because of risk 
 3) What exactly we checks (and how)?
 
 * arp inspection
-	- описание  
-фича, привязывающая mac-ip к конкретному порту на свитче, использует таблицу dhcp snooping 
-	- синтаксис  
-`(config)#ip arp inspection vlan 13` - включение arp inspection для vlan 13
-	- с использованием ACL вместо таблицы DHCP snooping  
+	- Description  
+feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table   
+	- Syntax  
+`(config)#ip arp inspection vlan 13` - enable arp inspection for vlan 13
+	- if we are using ACL instead of DHCP snooping table  
 `(config)#arp access-list <name>`
 * source guard
-	- описание  
-фича, привязывающая mac-ip к конкретному порту на свитче, использует таблицу dhcp snooping 
-	- синтаксис  
+	- Description  
+feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table  
+	- Syntax  
 `(config-if)# ip verify source port-security`
-	- без таблицы DHCP snooping  
+	- without DHCP snooping table  
 `(config)# ip source binding <mac.add.ress> vlan <id> <IP.add.re.ss> interface <name>`
 
 
@@ -179,14 +179,14 @@ It is recommended to use strong encryption for password storage because of risk 
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
-* описание  
-фича позволяет защищаться от атаки DHCP starvation (переполнение пула ip)
-* синтаксис  
-`(config-if)#switchport port-security` - включить опцию  
-`(config-if)#switchport port-security maximum 4` - 4 mac адреса на порт  
-`(config-if)#switchport port-security violation restrict` - при нарушении игнорировать лишние mac  
-`(config-if)#switchport port-security violation shutdown` - при нарушении выключить порт  
-`(config-if)#switchport port-security mac-address sticky` - порт запоминает разрешённые mac адреса  
+* Description  
+Feature prevents DHCP starvation (ip address pool overflow)
+* Syntax  
+`(config-if)#switchport port-security` - enable option  
+`(config-if)#switchport port-security maximum 4` - 4 mac adresses per interface  
+`(config-if)#switchport port-security violation restrict` - on violation ignore frames from excess mac  
+`(config-if)#switchport port-security violation shutdown` - on violation shutdown interface  
+`(config-if)#switchport port-security mac-address sticky` - interface remembers allowed mac addresses  
 
 
 ### Vlans settings
@@ -194,29 +194,29 @@ It is recommended to use strong encryption for password storage because of risk 
 3) What exactly we checks (and how)?
 
 * native vlan
-	- описание  
+	- Description  
 vlan, к которой причисляются все пакеты с портов, на которых явно не указаны vlan и 802.1 пакеты приходящие на trunk  
 пакеты из native vlan, отправляемые через trunk также не сожержат заголовков 802.1q  
 по умолчанию native vlan - vlan 1, можно задать кастомный номер
-	- синтаксис  
+	- Syntax  
 `(config-if)#switchport trunk native vlan 7`
 * access/trunk  
-	- описание  
+	- Description  
 access - порт принимает пакеты 802.1 и отправляет далее по vlan этого порта. 
 trunk - порт принимает пакеты 802.1q, отправляет пакеты в соответствующую vlan, если получен 802.1 пакет - отправляет его в native vlan.
 можно (но не нужно) включать автоматическую настройку порта (dynamic)
-	- синтаксис  
+	- Syntax  
 `(config-if)#switchport access vlan 11`  
 `(config-if)#switchport mode trunk`
-	- как не нужно делать  
+	- Bad configuration example: 
 `(config-if)#switchport mode dynamic desirable`  
 `(config-if)#switchport mode dynamic auto`
 * Защита от vlan hopping
-	- описание  
+	- Description    
 vlan hopping - атака, позволяющая злоумышленнику покинуть пределы vlan.
-	-защита  
+	- Protection  
 для защиты от vlan hopping рекомендуется не использовать native vlan, а если очень хочется - хотя бы тегировать его в trunk
-	- синтаксис  
+	- Syntax    
 `(config)#vlan dot1q tag native` - тегирование native vlan
 
 
