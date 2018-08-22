@@ -193,8 +193,8 @@ by default native vlan is vlan 1, but custom native vlan is possible:
 `(config-if)#switchport trunk native vlan 7`
 * access/trunk  
 	- Description  
-access - порт принимает пакеты 802.1 и отправляет далее по vlan этого порта. 
-trunk - порт принимает пакеты 802.1q, отправляет пакеты в соответствующую vlan, если получен 802.1 пакет - отправляет его в native vlan.
+access - receives 802.1 packets and sends them to this interface's vlan. 
+trunk - receives 802.1q, packets and sends them corresponding vlan, if 802.1 packet is receiver, sends it to native vlan.
 You can set interface to automatically switch between trunk and access (dynamic), but this is very bad security choice
 	- Syntax  
 `(config-if)#switchport access vlan 11`  
@@ -204,11 +204,11 @@ You can set interface to automatically switch between trunk and access (dynamic)
 `(config-if)#switchport mode dynamic auto`
 * Защита от vlan hopping
 	- Description    
-vlan hopping - атака, позволяющая злоумышленнику покинуть пределы vlan.
+vlan hopping - attack, in which attacker can comminicate with hosts in other vlan.
 	- Protection  
-для защиты от vlan hopping рекомендуется не использовать native vlan, а если очень хочется - хотя бы тегировать его в trunk
+To protect from vlan hopping we recommend not to use native vlan, if you REALLY need it - tag native vlan on trunk
 	- Syntax    
-`(config)#vlan dot1q tag native` - тегирование native vlan
+`(config)#vlan dot1q tag native` - native vlan tagging
 * Check realization:  
 TODO
 
