@@ -212,11 +212,11 @@ To protect from vlan hopping we recommend not to use native vlan, if you REALLY 
 * Check realization:  
 TODO
 
-### Best pratice of vlan/arp/dhcp
-* использовать arp inspection и source guard в связке с dhcp snooping
-* адекватно разделять сеть на vlan'ы
-* статически настраивать режимы trunk/access
-* не использовать native vlan  
+### Best pratice on vlan/arp/dhcp
+* use arp inspection and source guard with dhcp snooping
+* split network to vlans
+* only static interface type (trunk/access)
+* do not use native vlan  
 
 
 ### IPv6 First Hop Security
@@ -224,10 +224,10 @@ TODO
 [Detailed docs](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6_fhsec/configuration/15-s/ip6f-15-s-book.html)
 
 * RA guard  
-Router Advertisement - DHCP для IPv6  
-простой случай (Дропаются все RA на интерфейсе)  
+Router Advertisement - DHCP for IPv6  
+simple case (Drop all RA on an interface)  
 `(config-if)#ipv6 nd raguard`  
-сложный случай  
+complex case  
 ```
 	 !
   ipv6 nd raguard policy ONLY-DHCPv6-RAs
@@ -256,9 +256,9 @@ Router Advertisement - DHCP для IPv6
   ipv6 prefix-list IPv6-SPACE permit 2001:db8:cafe::/48 ge 64 le 64
 ```  
 
-* Фрагментация  
-Фрагментация пакетов [позволяет обходить](https://tools.ietf.org/html/draft-gont-v6ops-ra-guard-evasion-01) ra guard  
-Ниже приведена конфигурация, позволяющая защититься от этой атаки  
+* Fragmentation  
+Packet fragmentation [allows bypass of](https://tools.ietf.org/html/draft-gont-v6ops-ra-guard-evasion-01) ra guard  
+Below is configuration, that helps to avoid this attack  
 ```
 !
 interface GigabitEthernet1/0/1
@@ -275,13 +275,13 @@ Network Discovery (IPv6 ARP) Inspection + RA guard + IPv6 address gleaning
 `(config)# ipv6 snooping policy ROUTER`  
 `(config-ipv6-snooping)# device-role router`  
 `(config)# ipv6 snooping policy HOST`  
-На интерфейсе с роутером:  
+On an interface with router:  
 `(config-if)#ipv6 nd raguard attach-policy ROUTER`  
-На интерфейсе с хостами:  
+on an interface with hosts:  
 `(config-if)#ipv6 nd raguard attach-policy HOST`  
 
 * IPv6 source guard  
-аналог ARP inspection
+ARP inspection analog
 `(config)# ipv6 source-guard policy SG`  
 `(config)# ipv6 source-guard attach-policy SG`  
 * Check realization:  
