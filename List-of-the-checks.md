@@ -291,10 +291,10 @@ TODO
 * Description  
 Traffic storm control monitors incoming traffic levels and allows to prevent broadcast storm. Also it can be sets up to prevent multicast and unicast storm.
 * Syntax  
-`(config-if)# storm-control broadcast level`
-`(config-if)# storm-control multicast level`
-`(config-if)# storm-control unicast level`
-`(config-if)# storm-control action` 
+`(config-if)# storm-control broadcast level`    
+`(config-if)# storm-control multicast level`    
+`(config-if)# storm-control unicast level`    
+`(config-if)# storm-control action`     
 * Check realization:  
 Does level of storm control appropriate?  
 What type of traffic does monitor Storm Control?  
@@ -303,8 +303,8 @@ What type of traffic does monitor Storm Control?
 * Description  
 VLAN Trunk Protocol (VTP) distributes VLAN settings through all switches in the domain.
 * Syntax  
-`(config)#vtp domain`
-`(config)#vtp mode`
+`(config)#vtp domain`    
+`(config)#vtp mode`    
 * Check realization:
 Is VTP enabled?  
 Does VTP domain exist?  
@@ -313,7 +313,7 @@ What type of VTP mode is used?
 ### DTP (default, interface)  
 The Dynamic Trunking Protocol (DTP) is used to negotiate forming a trunk between two Cisco devices.  
 * Syntax  
-`(config-if)# switchport nonegotiate`
+`(config-if)# switchport nonegotiate`    
 * Check realization:  
 Is DTP enabled?
 
@@ -321,9 +321,9 @@ Is DTP enabled?
 * Description  
 Device discovery protocol. It allows network management applications to automatically discover and learn about other devices connected to the network.
 * Syntax  
-`(config)# no cdp run`
-`(config-if)# no cdp enable`
-`(config-if)# lldp run`
+`(config)# no cdp run`    
+`(config-if)# no cdp enable`    
+`(config-if)# lldp run`    
 * Check realization:  
 Is CDP enabled?  
 Is LLDP enabled?
@@ -332,7 +332,7 @@ Is LLDP enabled?
 * Description  
 It is interface without any settings
 * Syntax  
-`(config-if)# shutdown`
+`(config-if)# shutdown`    
 * Check realization:  
 Is the interface unused?   
 Is the interface disabled?   
@@ -342,24 +342,27 @@ Is the interface disabled?
 * Description  
 The feature prevents loops by moving a nontrunking port into an errdisable state.
 * Syntax  
-`(config)#  spanning-tree portfast bpduguard default`
+`(config)#  spanning-tree portfast bpduguard default`    
 * Check realization:  
 Is the BPDU guard disabled?   
 #### Portfast (global, interface)
 * Description  
 The feature, which disables spanning tree on a port.
 * Syntax  
-`(config)# spanning-tree portfast default`
+`(config)# spanning-tree portfast default`    
 * Check realization:  
 What interface mode does use?   
 Is Portfast enabled?  
 Is Portfast enabled on trunk port?  
 #### Loop Guard (global)
+* Description  
 Loop guard helps prevent bridging loops. 
 * Syntax  
-`(config)# spanning-tree loopguard default`
+`(config)# spanning-tree loopguard default`    
 * Check realization:  
- Is the Loop Guard disabled?  
+ Is the Loop Guard disabled?      
+
+
 
 |Features | default| global|interface|
 | -- |:------:|:----| -:|
