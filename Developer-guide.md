@@ -9,10 +9,10 @@
 
 # Comments example
 
-`STP interface options check`  
-`Input:`  
-       `interface dictionary`  
-       `config result dictionary`  
-`Output:`  
-`       updated result dictionary`  
-`           {'STP': {'portfast': [severity(int), 'message', 'best practice']}`
+- `STP interface options check`  
+    - `Input:`  
+        - `interface dictionary`  
+        - `config result dictionary`  
+    - `Output:`  
+        - `updated result dictionary`  
+            - `{'STP': {'portfast': [severity(int), 'message', 'best practice']}`
