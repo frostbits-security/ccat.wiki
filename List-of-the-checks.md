@@ -270,7 +270,7 @@ ipv6 access-list nofrags
 !
 ```  
 
-* IPv6 snooping
+* IPv6 snooping  
 Network Discovery (IPv6 ARP) Inspection + RA guard + IPv6 address gleaning  
 `(config)# ipv6 snooping policy ROUTER`  
 `(config-ipv6-snooping)# device-role router`  
@@ -288,79 +288,78 @@ ARP inspection analog
 TODO
 
 ### Storm Conrol(interface)
-* Description
+* Description  
 Traffic storm control monitors incoming traffic levels and allows to prevent broadcast storm. Also it can be sets up to prevent multicast and unicast storm.
-* Syntax
+* Syntax  
 `(config-if)# storm-control broadcast level`
 `(config-if)# storm-control multicast level`
 `(config-if)# storm-control unicast level`
 `(config-if)# storm-control action` 
-* Check realization:
-Does level of storm control appropriate?
-What type of traffic does monitor Storm Control?
+* Check realization:  
+Does level of storm control appropriate?  
+What type of traffic does monitor Storm Control?  
 
 ### VTP (default, global)
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
-* Description
+* Description  
 VLAN Trunk Protocol (VTP) distributes VLAN settings through all switches in the domain.
-* Syntax
+* Syntax  
 `(config)#vtp domain`
 `(config)#vtp mode`
 * Check realization:
-Is VTP enabled?
-Does VTP domain exist?
-What type of VTP mode is used?
+Is VTP enabled?  
+Does VTP domain exist?  
+What type of VTP mode is used?  
 
-### DTP (default, interface)
-The Dynamic Trunking Protocol (DTP) is used to negotiate forming a trunk between two Cisco devices.
-* Syntax
+### DTP (default, interface)  
+The Dynamic Trunking Protocol (DTP) is used to negotiate forming a trunk between two Cisco devices.  
+* Syntax  
 `(config-if)# switchport nonegotiate`
-* Check realization:
+* Check realization:  
 Is DTP enabled?
 
 ### CDP and LLDP (default, global/local)
-* Description
+* Description  
 Device discovery protocol. It allows network management applications to automatically discover and learn about other devices connected to the network.
-* Syntax
+* Syntax  
 `(config)# no cdp run`
 `(config-if)# no cdp enable`
 `(config-if)# lldp run`
-* Check realization:
-Is CDP enabled?
+* Check realization:  
+Is CDP enabled?  
 Is LLDP enabled?
 
 ### Unused interface
-* Description
+* Description  
 It is interface without any settings
-* Syntax
+* Syntax  
 `(config-if)# shutdown`
-* Check realization:
-Is the interface unused? 
-Is the interface disabled? 
+* Check realization:  
+Is the interface unused?   
+Is the interface disabled?   
 
-### STP (default)
+### STP (default)  
 #### BPDUGuard (global, interface)
+* Description  
 The feature prevents loops by moving a nontrunking port into an errdisable state.
-* Syntax
+* Syntax  
 `(config)#  spanning-tree portfast bpduguard default`
-* Check realization:
-Is the BPDU guard disabled? 
+* Check realization:  
+Is the BPDU guard disabled?   
 #### Portfast (global, interface)
-* Description
+* Description  
 The feature, which disables spanning tree on a port.
-* Syntax
+* Syntax  
 `(config)# spanning-tree portfast default`
-* Check realization:
-What interface mode does use? 
-Is Portfast enabled?
-Is Portfast enabled on trunk port?
+* Check realization:  
+What interface mode does use?   
+Is Portfast enabled?  
+Is Portfast enabled on trunk port?  
 #### Loop Guard (global)
 Loop guard helps prevent bridging loops. 
-* Syntax
+* Syntax  
 `(config)# spanning-tree loopguard default`
-* Check realization:
- Is the Loop Guard disabled?
+* Check realization:  
+ Is the Loop Guard disabled?  
 
 |Features | default| global|interface|
 | -- |:------:|:----| -:|
