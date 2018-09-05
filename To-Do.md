@@ -32,7 +32,7 @@
   - [x] STP  
   - [x] CDP  
   - [ ] IPSEC  
-    - [?] ike версия   
+    - [ ] ike версия   
 - [x] Проверки без `vlanmap`
 	- [x] global options
 - [x] Проверки c `vlanmap`  
