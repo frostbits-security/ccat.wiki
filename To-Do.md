@@ -48,7 +48,7 @@
   - [x] Bootstrap Protocol
   - [x] Maintenance Operation Protocol (MOP)
   - [x] `no service config` (stop get config from network during startup)
-  - [ ] Link Layer Discovery Protocol
+  - [x] Link Layer Discovery Protocol
 - [x] Html отчеты
 
 # Future tasks
@@ -63,7 +63,7 @@
 - NTP + NTP Authentication
 - Проверка настроек SNMP + легкий брут сообщества
 - ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
-- ARP Proxy - потенциально опасно (варнинг)
+- [x] ARP Proxy - потенциально опасно (варнинг)
 - [ ] syslog  
 - ipv6 bad policies
 - автоматически заменять настройки на безопасные
