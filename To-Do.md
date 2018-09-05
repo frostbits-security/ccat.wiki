@@ -31,7 +31,7 @@
   - [x] Storm-control  
   - [x] STP  
   - [x] CDP  
-  - [x] IPSEC  
+  - [ ] IPSEC  
     - [?] ike версия   
 - [x] Проверки без `vlanmap`
 	- [x] global options
