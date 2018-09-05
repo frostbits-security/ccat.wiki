@@ -88,6 +88,13 @@ It is recommended to use strong encryption for password storage because of risk 
 `login on-success log [every <login-attempts>]`    
 
 #### AAA TACACS
+At first authentication will be verified with Tacacs+ and then in the local user database:  
+`aaa authentication login default group tacacs+ local enable`
+
+If the administrator relies on Tacacs+ he can install less secure logins and passwords in local user database.
+Attacker may ddos the Tacacs+ server and after that he will be able to implement the bruteforce attack at logins from the local database.
+
+
 
 #### AAA RADIUS
 
