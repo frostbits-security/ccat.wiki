@@ -58,19 +58,19 @@
 - [ ] Баннер
 - [ ] Фильтр результатов в html  
 - [ ] Брут паролей   
-- Проверка настроек TACACS  
+- [ ] Проверка настроек TACACS  
   - `enable secret`
   - Command Accounting 
-- Проверка настроек RADIUS
-- NTP + NTP Authentication
-- Проверка настроек SNMP + легкий брут сообщества
-- ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
+- [ ] Проверка настроек RADIUS
+- [ ] NTP + NTP Authentication
+- [ ] Проверка настроек SNMP + легкий брут сообщества
+- [ ] ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
 - [x] ARP Proxy - потенциально опасно (варнинг)
 - [ ] syslog  
-- ipv6 bad policies
-- автоматически заменять настройки на безопасные
-- визуальный граф связей вланов
-- получение списка конфигов по ip
+- [ ] ipv6 bad policies
+- [ ] автоматически заменять настройки на безопасные
+- [ ] визуальный граф связей вланов
+- [ ] получение списка конфигов по ip
 
 Should we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
