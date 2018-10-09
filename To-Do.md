@@ -3,7 +3,7 @@
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
-  - [?] AAA model  
+  - [x] AAA model  
   - [x] SSH/telnet  
   - [x] Password types and security  
   - [x] DHCP snooping  
@@ -29,10 +29,10 @@
 	- [x] global options
 - [x] Проверки c `vlanmap`  
 - [ ] Обернуть в установщик (setup.py)  
-- [ ] Опции, зависимые от версии прошивки
+- [x] Опции, зависимые от версии прошивки
 - [ ] Система оценки результата   
 - [ ] Парсинг описания вланов по словарю с попыткой автоматом назначить критичность 
-- [ ] Check if unused services are disabled  
+- [x] Check if unused services are disabled  
   *Необходимо проверить, что из этого выкл. по умолчанию в новых версиях и тогда просто выводить ворнинг о том, что возможно используется. Или самим чекать версию и вывадить правильные алерты*
   - [x] Link Layer Discovery Protocol
 
@@ -42,10 +42,10 @@
 - [ ] Output to html report commands to fix unused/dangerous options + copy button
 - [ ] Results filter in html  
 - [ ] User's password bruteforce   
-- [ ] Check TACACS options  
+- [x] Check TACACS options  
   - `enable secret`
   - Command Accounting 
-- [ ] Check RADIUS options
+- [x] Check RADIUS options
 - [ ] NTP + NTP Authentication
 - [ ] Check SNMP options + легкий брут сообщества (?)
 - [ ] ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
