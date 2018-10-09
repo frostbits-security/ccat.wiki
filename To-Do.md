@@ -3,7 +3,6 @@
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
-  - [x] Firmware version    
   - [x] Priveleges  
   - [?] AAA model  
   - [x] SSH/telnet  
@@ -39,11 +38,6 @@
 - [ ] Парсинг описания вланов по словарю с попыткой автоматом назначить критичность 
 - [ ] Check if unused services are disabled  
   *Необходимо проверить, что из этого выкл. по умолчанию в новых версиях и тогда просто выводить ворнинг о том, что возможно используется. Или самим чекать версию и вывадить правильные алерты*
-  - [x] Smart install
-  - [x] Finger service
-  - [x] Bootstrap Protocol
-  - [x] Maintenance Operation Protocol (MOP)
-  - [x] `no service config` (stop get config from network during startup)
   - [x] Link Layer Discovery Protocol
 - [x] Html отчеты
 
