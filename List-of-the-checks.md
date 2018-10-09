@@ -2,15 +2,21 @@
 Older versions of IOS may contain vulnerabilities.  
 TO DO: Add support of https://github.com/CiscoPSIRT/openVulnAPI
 
-### Unused services
+### Unused or dangerous services
 Some of these service can be used by attackers.  
 Tool check if service is disabled and if is not is warning generated.
 
 List of potentially dangerous services:
-- Http service
-- Smart install
+- Packet assembler/disassembler (PAD)
+- Config service
+- UDP small servers
+- TCP small servers
 - Finger service
-- Bootstrap protocol
+- Smart install (vstack)
+- Identd
+- Source-route
+- BOOTP server
+- HTTP server
 - Maintenance Operation Protocol (MOP) (L3 switches)
 
 ### Privilege separation
