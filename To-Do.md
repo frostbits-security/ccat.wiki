@@ -3,7 +3,6 @@
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
-  - [x] Priveleges  
   - [?] AAA model  
   - [x] SSH/telnet  
   - [x] Password types and security  
@@ -29,9 +28,6 @@
 - [x] Проверки без `vlanmap`
 	- [x] global options
 - [x] Проверки c `vlanmap`  
-- [x] Вывод результата
-	- [x] Результат проверок оценивается по шкале [0,1,2]
-	- [x] Цветной вывод результата (good, warning, bad) 
 - [ ] Обернуть в установщик (setup.py)  
 - [ ] Опции, зависимые от версии прошивки
 - [ ] Система оценки результата   
@@ -39,28 +35,27 @@
 - [ ] Check if unused services are disabled  
   *Необходимо проверить, что из этого выкл. по умолчанию в новых версиях и тогда просто выводить ворнинг о том, что возможно используется. Или самим чекать версию и вывадить правильные алерты*
   - [x] Link Layer Discovery Protocol
-- [x] Html отчеты
 
 # Future tasks
 - [ ] Add support of https://github.com/CiscoPSIRT/openVulnAPI
-- [ ] Вывод в html отчете команды для исправления настройки (выделение + copy)  
-- [ ] Проверка прошивки/устройства в ExploitDB API  
-- [ ] Баннер
-- [ ] Фильтр результатов в html  
-- [ ] Брут паролей   
-- [ ] Проверка настроек TACACS  
+- [ ] Filmware/device check in ExploitDB API
+- [ ] Output to html report commands to fix unused/dangerous options + copy button
+- [ ] Results filter in html  
+- [ ] User's password bruteforce   
+- [ ] Check TACACS options  
   - `enable secret`
   - Command Accounting 
-- [ ] Проверка настроек RADIUS
+- [ ] Check RADIUS options
 - [ ] NTP + NTP Authentication
-- [ ] Проверка настроек SNMP + легкий брут сообщества
+- [ ] Check SNMP options + легкий брут сообщества (?)
 - [ ] ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
-- [x] ARP Proxy - потенциально опасно (варнинг)
-- [ ] syslog  
-- [ ] ipv6 bad policies
-- [ ] автоматически заменять настройки на безопасные
-- [ ] визуальный граф связей вланов
-- [ ] получение списка конфигов по ip
+- [x] ARP Proxy - potentially dangerous (warning)
+- [ ] Syslog  
+- [ ] IPv6 bad policies
+- [ ] Automatically replace dangerous options to safe ones
+- [ ] Visual graph of vlan connections
+- [ ] Getting configs list by IP
+- [ ] Tool banner
 
 Should we add that?  
   - Buffer Overflow: Detection and Correction of Redzone Corruption  
