@@ -4,7 +4,6 @@
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
   - [x] Firmware version    
-  - [x] Unused services  
   - [x] Priveleges  
   - [?] AAA model  
   - [x] SSH/telnet  
@@ -49,6 +48,7 @@
 - [x] Html отчеты
 
 # Future tasks
+- [ ] Add support of https://github.com/CiscoPSIRT/openVulnAPI
 - [ ] Вывод в html отчете команды для исправления настройки (выделение + copy)  
 - [ ] Проверка прошивки/устройства в ExploitDB API  
 - [ ] Баннер
