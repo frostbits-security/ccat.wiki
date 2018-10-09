@@ -20,7 +20,7 @@ List of potentially dangerous services:
 - Identd
   > The protocol that allows a system to query the identity of a user initiating a TCP connection or a host responding to a TCP connection -> allows a user to obtain identity information by simple connecting to a TCP port on a system, and issuing a simple text string requesting information.
 - Source-route
-  >  The option that allows a sender of an IP packet to control the route that the datagram will take toward its ultimate destination, and generally the route that any reply will take. Some older IP implementations do not process source-routed packets properly -> it may be possible to crash machines running these implementations by sending them datagrams with source routing options. 
+  >  The option that allows a sender of an IP packet to control the route that the datagram will take toward its ultimate destination, and generally the route that any reply will take. Some older IP implementations don't process source-routed packets properly -> it may be possible to crash machines running these implementations by sending them datagrams with source routing options. 
 - BOOTP server
   > The bootstrap protocol that allows a diskless workstation to configure itself at boot time by dynamically obtaining an IP address, the IP address of the BOOTP server, and a configuration file -> can be used to gather device information.
 - HTTP server
@@ -30,26 +30,21 @@ List of potentially dangerous services:
 
 ### Privilege separation
 
-Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and «15» level is highest administrator's rights.  
-The number of users with privilege level 15 must be kept to a minimum.
+Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and the «15» level is highest administrator's rights.  
 
-* User2 have 2 level's privilege:  
-`username user2 privilege 2 secret cisco`
+* User1 has 15 level's privilege:  
+`username user privilege 1 secret cisco`
 
-* Assign a match between commands and the privilege level:  
-`privilege exec level 2 configure`  
-`privilege exec level 2 configure t`  
-`privilege configure level 2 interface`  
-`privilege interface level 2 shutdown`  
-`privilege interface level 2 ip address`  
+The number of users with privilege level 15 must be kept to a minimum so the main idea here is to count admin accounts in system and notify as warning if it's number 3 or more.
 
-* Setting the password for enter in the privileged mode of the 2 level:  
-`enable secret level 2 ciscocisco`  
+* Configuration with warning result:  
+`username user1 privilege 15 secret cisco1`  
+`username user2 privilege 15 secret cisco2`  
+`username user3 privilege 15 secret cisco3`  
 
-### TO DO: AAA:
-AAA (Authentication Authorization and Accounting) is authentication and event system built into the Cisco IOS that provide users secure remote access to Cisco devices.
-
-Tool check if AAA is enabled and do some configuration checks related to authentication method.
+### AAA
+AAA (Authentication Authorization and Accounting) is authentication and event system built into the Cisco IOS that provide users secure remote access to Cisco devices.  
+This tool checks if AAA is enabled and makes some configuration checks related to authentication method.
 
 #### AAA local
 * Check AAA for enable  
@@ -58,13 +53,23 @@ Tool check if AAA is enabled and do some configuration checks related to authent
 `aaa authorization exec default local`  
 
 * Include user in attribute list:  
-`username xguru secret xguru`  
-`username xguru aaa attribute list CLI`  
+`username user secret cisco`  
+`username user aaa attribute list CLI`  
 
 * Restrict the number of connection attempts, after a certain limit, the system blocks the user:  
 `aaa local authentication attempts max-fail 5`  
 
-##### Password cheks
+#### AAA TACACS+ and RADIUS
+* First, Tacacs+ or Radius server must be defined by following command with defining server address after it:  
+`aaa group server tacacs+/radius access-group`  
+
+* At first user authentication will be verified with Tacacs+/Radius and then in the local user database:  
+`aaa authentication login default group access-group local enable`
+
+If the administrator relies on Tacacs+/Radius server he can install less secure logins and passwords in local user database.
+However attacker may ddos the Tacacs+ server and after that he will be able to implement the bruteforce attack at logins from the local database.
+
+#### Password cheks
 Tool check what type of encryption used for password storage on device. There are 4 types of password encryption, one type is Vigenere cipher and one type is password in clear text. 
 It is recommended to use strong encryption for password storage because of risk that configuration files can be stolen from tftp-server or got in another malicious way.
 
@@ -102,18 +107,7 @@ It is recommended to use strong encryption for password storage because of risk 
 `login on-failure log [every <login-attempts>]`  
 `login on-success log [every <login-attempts>]`    
 
-#### AAA TACACS
-At first authentication will be verified with Tacacs+ and then in the local user database:  
-`aaa authentication login default group tacacs+ local enable`
-
-If the administrator relies on Tacacs+ he can install less secure logins and passwords in local user database.
-Attacker may ddos the Tacacs+ server and after that he will be able to implement the bruteforce attack at logins from the local database.
-
-
-
-#### AAA RADIUS
-
-### SSH/telnet:  
+### SSH/telnet  
 2) What is it? Why is dangerous?
 3) What exactly we checks (and how)?
 
