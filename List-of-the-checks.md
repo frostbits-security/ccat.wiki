@@ -8,16 +8,25 @@ Tool check if service is disabled and if is not is warning generated.
 
 List of potentially dangerous services:
 - Packet assembler/disassembler (PAD)
+  > The service that allows cisco IOS software devices and other X.25 network equipment establish PAD sessions -> can be used to gain unauthorized or inappropriate access.
 - Config service
-- UDP small servers
-- TCP small servers
+  > The service that enables autoloading of configuration files from a remote host -> can be used to load fake configuration.
+- TCP and UDP small servers
+  > The daemons that were designed for diagnostic purposes and enable echo, chargen, daytime, and discard services -> can be used to gather information, or to directly attack the Cisco IOS software device.
 - Finger service
+  > The protocol that can be used to obtain information about users logged into a remote host or network device.
 - Smart install (vstack)
+  > Plug-and-play configuration and image-management feature that provides zero-touch deployment for new switches -> can be used to steal the whole device configuration.
 - Identd
+  > The protocol that allows a system to query the identity of a user initiating a TCP connection or a host responding to a TCP connection -> allows a user to obtain identity information by simple connecting to a TCP port on a system, and issuing a simple text string requesting information.
 - Source-route
+  >  The option that allows a sender of an IP packet to control the route that the datagram will take toward its ultimate destination, and generally the route that any reply will take. Some older IP implementations do not process source-routed packets properly -> it may be possible to crash machines running these implementations by sending them datagrams with source routing options. 
 - BOOTP server
+  > The bootstrap protocol that allows a diskless workstation to configure itself at boot time by dynamically obtaining an IP address, the IP address of the BOOTP server, and a configuration file -> can be used to gather device information.
 - HTTP server
+  > Web Server and Client feature that provides a consistent interface for users and applications -> provides unsecure connection.
 - Maintenance Operation Protocol (MOP) (L3 switches)
+  > The protocol of remote communications between hosts and servers, that has been proven vulnerable to various attacks -> it should be disabled on all access and externally facing interfaces unless they provide connectivity to DECNet networks.
 
 ### Privilege separation
 
