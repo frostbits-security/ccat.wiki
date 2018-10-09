@@ -1,13 +1,8 @@
 # Global roadmap:  
-- [x] доделать парсинг  
-- [ ] документация
-	- [ ] задокументировать каждую функцию - что делает, что принимает на ввод, что выводит 
-	- [ ] задокументировать содерижимое функции. Какая логика внутри
-- [x] сделать список проверок   
-- [x] пихнуть все проверки в одну папку  
-- [x] унифицировать вывод  
-- [x] унифицировать принты
-- [ ] запилить проверки из списка:
+- [ ] Documentation
+	- [ ] to document each function — what it does, what it takes to input, what it outputs
+	- [ ] to document function contents — what is the logic inside
+- [ ] To implement the following checks:
   - [x] Firmware version    
   - [x] Unused services  
   - [x] Priveleges  
