@@ -32,7 +32,7 @@ List of potentially dangerous services:
 
 Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and the «15» level is highest administrator's rights.  
 
-* User has 1 level's privilege:  
+* User has 1st privilege level:  
 `username user privilege 1 secret cisco`
 
 The number of users with privilege level 15 must be kept to a minimum so the main idea here is to count admin accounts in system and notify as warning if it's number 3 or more.
