@@ -1,6 +1,6 @@
 ### Firmware version
 Older versions of IOS may contain vulnerabilities.  
-TO DO: Add support of https://github.com/CiscoPSIRT/openVulnAPI
+Also some services and options depends on firmware version (it might be enabled by default earlier X version and disabled later)
 
 ### Unused or dangerous services
 Some of these service can be used by attackers.  
