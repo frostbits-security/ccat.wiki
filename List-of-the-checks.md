@@ -46,7 +46,7 @@ The number of users with privilege level 15 must be kept to a minimum so the mai
 AAA (Authentication Authorization and Accounting) is authentication and event system built into the Cisco IOS that provide users secure remote access to Cisco devices.  
 This tool checks if AAA is enabled and makes some configuration checks related to authentication method.
 
-#### AAA local
+#### Local users database
 * Check AAA for enable  
 `aaa new-model`  
 
@@ -59,7 +59,7 @@ This tool checks if AAA is enabled and makes some configuration checks related t
 * If **none** method is defined the tool will notify about it as a red warning (if its on 1st place in methods) or as a yellow one (if its just in methods):  
 `aaa authentication login {default | list-name} local none`  
 
-#### AAA TACACS+ and RADIUS
+#### TACACS+ and RADIUS
 * First, Tacacs+ or Radius server must be defined by following command with defining server address after it:  
 `aaa group server tacacs+/radius access-group`  
 
