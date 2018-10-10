@@ -76,7 +76,7 @@ If the administrator relies on Tacacs+/Radius server he can install less secure 
 However attacker may ddos the Tacacs+ server and after that he will be able to implement the bruteforce attack at logins from the local database.
 
 #### Password cheks
-Tool check what type of encryption used for password storage on device. There are 4 types of password encryption (MD5, SHA-256, PBKDF2-SHA-256 and scrypt), one type is Vigenere cipher and one type is password in clear text. 
+The tool checks what type of encryption used for password storage on device. There are 4 types of password encryption (MD5, SHA-256, PBKDF2-SHA-256 and scrypt), one type is Vigenere cipher and one type is password in clear text. 
 It is recommended to use strong encryption for password storage because of risk that configuration files can be stolen from tftp-server or got in another malicious way.  
 
 The tool makes the following password checks:
