@@ -135,7 +135,7 @@ The tool makes following checks related to ssh:
   `(config-line)# transport input ssh`  
   `(config-line)# transport output none`  
 
-* Inactive session timeout  
+* Inactive session timeout on lines  
   > Configures the inactive session timeout on the console port or the virtual terminal (in minutes + seconds). If the timeout is > **30** or **0** (disabled timeout), the tool will warn about it; if it is < **30** but > **15**, the tool will just notify about it.  
 
   `(config-line)# exec-timeout 5 0`  
