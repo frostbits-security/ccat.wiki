@@ -3,7 +3,6 @@
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
-  - [x] AAA model  
   - [x] SSH/telnet  
   - [x] Password types and security  
   - [x] DHCP snooping  
@@ -42,10 +41,6 @@
 - [ ] Output to html report commands to fix unused/dangerous options + copy button
 - [ ] Results filter in html  
 - [ ] User's password bruteforce   
-- [x] Check TACACS options  
-  - `enable secret`
-  - Command Accounting 
-- [x] Check RADIUS options
 - [ ] NTP + NTP Authentication
 - [ ] Check SNMP options + легкий брут сообщества (?)
 - [ ] ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
