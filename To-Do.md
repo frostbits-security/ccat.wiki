@@ -3,8 +3,6 @@
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
-  - [x] SSH/telnet  
-  - [x] Password types and security  
   - [x] DHCP snooping  
   - [x] arp inspection  
   - [x] source guard  
@@ -24,11 +22,11 @@
   - [x] CDP  
   - [ ] IPSEC  
     - [ ] ike версия   
-- [x] Проверки без `vlanmap`
+- [x] Checks withous `vlanmap`
 	- [x] global options
-- [x] Проверки c `vlanmap`  
+- [x] Checks with `vlanmap`  
 - [ ] Обернуть в установщик (setup.py)  
-- [x] Опции, зависимые от версии прошивки
+- [x] Firmware version dependent options  
 - [ ] Система оценки результата   
 - [ ] Парсинг описания вланов по словарю с попыткой автоматом назначить критичность 
 - [x] Check if unused services are disabled  
