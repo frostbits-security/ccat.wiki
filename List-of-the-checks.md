@@ -33,14 +33,14 @@ List of potentially dangerous services:
 Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and the «15» level is highest administrator's rights.  
 
 * User has 1st privilege level:  
-`username user privilege 1 secret cisco`
+`username user privilege 1 password 0 cisco`
 
 The number of users with privilege level 15 must be kept to a minimum so the main idea here is to count admin accounts in system and notify as warning if it's number 3 or more.
 
 * Configuration with warning result:  
-`username user1 privilege 15 secret cisco1`  
-`username user2 privilege 15 secret cisco2`  
-`username user3 privilege 15 secret cisco3`  
+`username user1 privilege 15 password 0 cisco1`  
+`username user2 privilege 15 password 0 cisco2`  
+`username user3 privilege 15 password 0 cisco3`  
 
 ### AAA
 AAA (Authentication Authorization and Accounting) is authentication and event system built into the Cisco IOS that provide users secure remote access to Cisco devices.  
@@ -49,63 +49,53 @@ This tool checks if AAA is enabled and makes some configuration checks related t
 #### AAA local
 * Check AAA for enable  
 `aaa new-model`  
-`aaa authentication login default local`  
-`aaa authorization exec default local`  
 
-* Include user in attribute list:  
-`username user secret cisco`  
-`username user aaa attribute list CLI`  
+* If **enable** method is defined the tool checks privelege mode password:  
+`aaa authentication login {default | list-name} enable`  
 
-* Restrict the number of connection attempts, after a certain limit, the system blocks the user:  
-`aaa local authentication attempts max-fail 5`  
+* If **local** method is defined the tool checks users passwords:  
+`aaa authentication login {default | list-name} local`   
+
+* If **none** method is defined the tool will notify about it as a red warning (if its on 1st place in methods) or as a yellow one (if its just in methods):  
+`aaa authentication login {default | list-name} local none`  
 
 #### AAA TACACS+ and RADIUS
 * First, Tacacs+ or Radius server must be defined by following command with defining server address after it:  
 `aaa group server tacacs+/radius access-group`  
 
-* At first user authentication will be verified with Tacacs+/Radius and then in the local user database:  
-`aaa authentication login default group access-group local enable`
+* At first user authentication will be verified with Tacacs+/Radius and then in the local user database (if authentication contains **enable**, **local** or **none** methods it will be checked according to the same logic as in local checks above.):  
+`aaa authentication login {default | list-name} group access-group local enable`
+
+* If both **local** and **none** methods are not defined the tool checks AAA logging by searching _accounting _option:  
+`aaa accounting {system | network | exec | connection | commands level} {default | list-name} {start-stop | stop-only | none} [method1 [method2...]]`
+
+* If **default** list is not defined the tool checks every line for using custom lists from AAA configuration, and if its not - notifies about it:  
+`(config-line)# login authentication access-group`
 
 If the administrator relies on Tacacs+/Radius server he can install less secure logins and passwords in local user database.
 However attacker may ddos the Tacacs+ server and after that he will be able to implement the bruteforce attack at logins from the local database.
 
 #### Password cheks
-Tool check what type of encryption used for password storage on device. There are 4 types of password encryption, one type is Vigenere cipher and one type is password in clear text. 
-It is recommended to use strong encryption for password storage because of risk that configuration files can be stolen from tftp-server or got in another malicious way.
+Tool check what type of encryption used for password storage on device. There are 4 types of password encryption (MD5, SHA-256, PBKDF2-SHA-256 and scrypt), one type is Vigenere cipher and one type is password in clear text. 
+It is recommended to use strong encryption for password storage because of risk that configuration files can be stolen from tftp-server or got in another malicious way.  
 
-* Password for console connection:  
-`line console 0`  
-` password MyPassword`  
-` login`  
+The tool makes the following password checks:
 
-* Password for Telnet и SSH:  
-`line vty 0 4`  
-` password MyPassword`  
-` login`  
+* Storing password as hash:  
+`service password-encryption`     
 
 * Privileged mode password:  
 `enable password MyEnablePassword`  
- or  
+or  
 `enable secret SecretPassword`  
 
-* Password min length:  
-`security passwords min-length 6`  
+* Users passwords:  
+`username user password 0 pass` 
 
-* Storing password as hash:  
-`service password-encryption`  
-
-* Disable password recovery:  
-`no service password-recovery`  
-
-* Maximum number of failed login attempts per minute. After exceeding the limit log message will generate:  
-`security authentication failure rate 3 log`  
-
-* Delay between login attempts (1 sec by default):  
-`login delay <sec>`  
-
-* Enable login attempts log:  
-`login on-failure log [every <login-attempts>]`  
-`login on-success log [every <login-attempts>]`    
+* Password for console, telnet and other connection:  
+`line console 0`  
+` password MyPassword`  
+` login`  
 
 ### SSH/telnet  
 2) What is it? Why is dangerous?
