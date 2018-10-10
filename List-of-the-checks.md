@@ -1,6 +1,8 @@
 ### Firmware version
 Older versions of IOS may contain vulnerabilities.  
-Also some services and options depends on firmware version (it might be enabled by default earlier X version and disabled later)
+Also some services and options depends on firmware version (it might be enabled by default earlier X version and disabled later)  
+
+***
 
 ### Unused or dangerous services
 Some of these service can be used by attackers.  
@@ -28,6 +30,8 @@ List of potentially dangerous services:
 - Maintenance Operation Protocol (MOP) (L3 switches)
   > The protocol of remote communications between hosts and servers, that has been proven vulnerable to various attacks -> it should be disabled on all access and externally facing interfaces unless they provide connectivity to DECNet networks.
 
+***
+
 ### Privilege separation
 
 Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and the «15» level is highest administrator's rights.  
@@ -41,6 +45,8 @@ The number of users with privilege level 15 must be kept to a minimum so the mai
 `username user1 privilege 15 password 0 cisco1`  
 `username user2 privilege 15 password 0 cisco2`  
 `username user3 privilege 15 password 0 cisco3`  
+
+***
 
 ### AAA
 AAA (Authentication Authorization and Accounting) is authentication and event system built into the Cisco IOS that provide users secure remote access to Cisco devices.  
@@ -93,59 +99,48 @@ or
 `username user password 0 pass` 
 
 * Password for console, telnet and other connection:  
-`line console 0`  
-` password MyPassword`  
-` login`  
+`(config-line)# password MyPassword`  
+`(config-line)# login`  
+
+***
 
 ### SSH/telnet  
-2) What is it? Why is dangerous?
-3) What exactly we checks (and how)?
+Secure Shell (SSH) is a protocol which provides a secure remote access connection to network devices. Communication between the client and server is encrypted in both SSH version 1 and SSH version 2.  
 
-* Generating RSA keypair (768-4096 bits):  
-`crypto key generate rsa modulus 1024`  
+The tool makes following checks related to ssh:
 
-* Turn on SSH version 2:  
-`ip ssh version 2`  
+* Protocol version  
+  > By default SSH runs in compatibility mode, that is, both SSH **Version 1** and SSH **Version 2** connections are honored. Version 2 is considered secure.  
 
-* VTY setup:  
-`line vty 0 4`  
-` login local`  
-` transport input ssh`  
+  `ip ssh version 2`  
 
-* Changing SSH port for specific vty line:  
-`ip ssh port 2009 rotary 9`  
-* Setting up vty and rotary mapping:  
-`line vty 4`  
-` rotary 9`  
+* Authentication-retries
+  > Sets the number of authentication attempts after which the interface is reset. If the number is > **5**, the tool will notify about it.  
 
-* Limiting maximum concurrent ssh sessions  
-`ip ssh maxstartups 2`  
+  `ip ssh authentication-retries 2`  
 
-* Limiting ssh timeout (300 seconds by default)  
-`ip ssh time-out 60`  
+* Time-out
+  > Sets the time interval (in seconds) that the device waits for the SSH client to respond (300 seconds by default). If the interval is > **300**, the tool will warn about it; if its < **300** but > **100**, the tool will just notify about it.  
 
-* Setting an interface for ssh connections  
-`ip ssh source-interface FastEthernet0/1`  
+  `ip ssh time-out 180`  
 
-* Turning on SSH logging  
-`ip ssh logging events`  
+* Maxstartups
+  > Sets the maximum concurrent sessions allowed on a SSH. If the sessions number is > **5**, the tool will notify about it.  
 
-* Setting up connection time limit regargless of activity (in minutes)  
-`line vty 0 15`  
-` absolute-timeout 10`  
+  `ip ssh maxstartups 2`  
 
-* To limit telnen access to router we can use ACL and apply it to vty interface.  
-   For example, ACL, allowing telnet connections only from 4.4.4.4:  
-`access-list 10 permit 4.4.4.4`  
-`line vty 0 4`  
-` access-class 10 in`  
+* Inbound and outbound protocols on lines
+  > Defines which protocols to use to connect to a specific line of the router. If the protocol is defined and it is neither **SSH** nor **none**, the tool will notify about it.  
 
-* If we are already connected from 4.4.4.4 we can create new session to other router. To control this we need an ACL for outgoing connections. In this example only connection to 1.1.1.1 is possible:  
-`access-list 11 permit 1.1.1.1`  
-`line vty 0 4`  
-` access-class 11 out`  
+  `(config-line)# transport input ssh`  
+  `(config-line)# transport output none`  
 
+* Inactive session timeout  
+  > Configures the inactive session timeout on the console port or the virtual terminal (in minutes + seconds). If the timeout is > **30** or **0** (disabled timeout), the tool will warn about it; if it is < **30** but > **15**, the tool will just notify about it.  
 
+  `(config-line)# exec-timeout 5 0`  
+
+***
 
 ### DHCP snooping
 * Description  
