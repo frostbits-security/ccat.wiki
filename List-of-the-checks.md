@@ -66,7 +66,7 @@ This tool checks if AAA is enabled and makes some configuration checks related t
 * At first user authentication will be verified with Tacacs+/Radius and then in the local user database (if authentication contains **enable**, **local** or **none** methods it will be checked according to the same logic as in local checks above.):  
 `aaa authentication login {default | list-name} group access-group local enable`
 
-* If both **local** and **none** methods are not defined the tool checks AAA logging by searching _accounting _option:  
+* If both **local** and **none** methods are not defined the tool checks AAA logging by searching _accounting_ option:  
 `aaa accounting {system | network | exec | connection | commands level} {default | list-name} {start-stop | stop-only | none} [method1 [method2...]]`
 
 * If **default** list is not defined the tool checks every line for using custom lists from AAA configuration, and if its not - notifies about it:  
