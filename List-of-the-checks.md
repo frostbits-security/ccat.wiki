@@ -151,22 +151,22 @@ The tool makes following checks related to DHCP snooping:
 * Global status  
   > Globally enable DHCP snooping. 
  
-`ip dhcp snooping`  
+  `ip dhcp snooping`  
 
 * Included vlans  
   > Enable DHCP snooping for vlan 13   
 
-`ip dhcp snooping vlan 13`  
+  `ip dhcp snooping vlan 13`  
 
 * Limit rate on interface  
   > Cisco recommends an untrusted rate limit of not more than 100 packets per second (pps). If it is more, the tool will notify about it.  
 
-`ip dhcp snooping limit rate 10`  
+  `ip dhcp snooping limit rate 10`  
 
 * Сomparison vlanmap and interface type
   > In case if interface is not trusted according to vlanmap, but marked as trusted, the tool will warn about it.  
 
-`ip dhcp snooping trust`  
+  `ip dhcp snooping trust`  
 
 
 ### Defense from arp spoofing
