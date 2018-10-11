@@ -143,16 +143,31 @@ The tool makes following checks related to ssh:
 ***
 
 ### DHCP snooping
-* Description  
-Feature prevents usage of DHCP servers on untrusted interfaces, helps prevent MITM attacks and DHCP starvation
-Also if DHCP snooping is enabled, switch remembers ip-mac binding
-* Syntax  
-`(config-if)#ip dhcp snooping trust` - trust this interface (authorized DHCP server is here)  
-`(config-if)#ip dhcp snooping limit rate 10` - limit client DHCP request rate on untrusted interface  
-`(config)#ip dhcp snooping vlan 13` - enable DHCP snooping for vlan 13  
-`(config)#ip dhcp snooping` - globally enable DHCP snooping  
-* Check realization:  
-TODO
+DHCP snooping is a security feature that acts like a firewall between untrusted hosts and trusted DHCP servers.
+It prevents usage of DHCP servers on untrusted interfaces, helps prevent MITM attacks and DHCP starvation. Also if DHCP snooping is enabled, switch remembers ip-mac binding.  
+
+The tool makes following checks related to DHCP snooping:  
+
+* Global status  
+  > Globally enable DHCP snooping. 
+ 
+`ip dhcp snooping`  
+
+* Included vlans  
+  > Enable DHCP snooping for vlan 13   
+
+`ip dhcp snooping vlan 13`  
+
+* Limit rate on interface  
+  > Cisco recommends an untrusted rate limit of not more than 100 packets per second (pps). If it is more, the tool will notify about it.  
+
+`ip dhcp snooping limit rate 10`  
+
+* Сomparison vlanmap and interface type
+  > In case if interface is not trusted according to vlanmap, but marked as trusted, the tool will warn about it.  
+
+`ip dhcp snooping trust`  
+
 
 ### Defense from arp spoofing
 * arp inspection
