@@ -37,14 +37,14 @@ List of potentially dangerous services:
 Cisco devices have 16 privilege levels from 0 to 15. The «1» level is user's privilege and the «15» level is highest administrator's rights.  
 
 * User has 1st privilege level:  
-`username user privilege 1 password 0 cisco`
+`(config)# username user privilege 1 password cisco`
 
 The number of users with privilege level 15 must be kept to a minimum so the main idea here is to count admin accounts in system and notify as warning if it's number 3 or more.
 
 * Configuration with warning result:  
-`username user1 privilege 15 password 0 cisco1`  
-`username user2 privilege 15 password 0 cisco2`  
-`username user3 privilege 15 password 0 cisco3`  
+`(config)# username user1 privilege 15 password cisco1`  
+`(config)# username user2 privilege 15 password cisco2`  
+`(config)# username user3 privilege 15 password cisco3`  
 
 ***
 
@@ -54,26 +54,26 @@ This tool checks if AAA is enabled and makes some configuration checks related t
 
 #### Local users database
 * Check AAA for enable  
-`aaa new-model`  
+`(config)# aaa new-model`  
 
 * If **enable** method is defined the tool checks privelege mode password:  
-`aaa authentication login {default | list-name} enable`  
+`(config)# aaa authentication login {default | list-name} enable`  
 
 * If **local** method is defined the tool checks users passwords:  
-`aaa authentication login {default | list-name} local`   
+`(config)# aaa authentication login {default | list-name} local`   
 
 * If **none** method is defined the tool will notify about it as a red warning (if its on 1st place in methods) or as a yellow one (if its just in methods):  
-`aaa authentication login {default | list-name} local none`  
+`(config)# aaa authentication login {default | list-name} local none`  
 
 #### TACACS+ and RADIUS
 * First, Tacacs+ or Radius server must be defined by following command with defining server address after it:  
-`aaa group server tacacs+/radius access-group`  
+`(config)# aaa group server tacacs+/radius access-group`  
 
 * At first user authentication will be verified with Tacacs+/Radius and then in the local user database (if authentication contains **enable**, **local** or **none** methods it will be checked according to the same logic as in local checks above.):  
-`aaa authentication login {default | list-name} group access-group local enable`
+`(config)# aaa authentication login {default | list-name} group access-group local enable`
 
 * If both **local** and **none** methods are not defined the tool checks AAA logging by searching _accounting_ option:  
-`aaa accounting {system | network | exec | connection | commands level} {default | list-name} {start-stop | stop-only | none} [method1 [method2...]]`
+`(config)# aaa accounting {system | network | exec | connection | commands level} {default | list-name} {start-stop | stop-only | none} [method1 [method2...]]`
 
 * If **default** list is not defined the tool checks every line for using custom lists from AAA configuration, and if its not - notifies about it:  
 `(config-line)# login authentication access-group`
@@ -88,15 +88,15 @@ It is recommended to use strong encryption for password storage because of risk 
 The tool makes the following password checks:
 
 * Storing password as hash:  
-`service password-encryption`     
+`(config)# service password-encryption`     
 
 * Privileged mode password:  
-`enable password MyEnablePassword`  
+`(config)# enable password MyEnablePassword`  
 or  
-`enable secret SecretPassword`  
+`(config)# enable secret SecretPassword`  
 
 * Users passwords:  
-`username user password 0 pass` 
+`(config)# username user password pass` 
 
 * Password for console, telnet and other connection:  
 `(config-line)# password MyPassword`  
@@ -112,22 +112,22 @@ The tool makes following checks related to ssh:
 * Protocol version  
   > By default SSH runs in compatibility mode, that is, both SSH **Version 1** and SSH **Version 2** connections are honored. Version 2 is considered secure.  
 
-  `ip ssh version 2`  
+  `(config)# ip ssh version 2`  
 
 * Authentication-retries
   > Sets the number of authentication attempts after which the interface is reset. If the number is > **5**, the tool will notify about it.  
 
-  `ip ssh authentication-retries 2`  
+  `(config)# ip ssh authentication-retries 2`  
 
 * Time-out
   > Sets the time interval (in seconds) that the device waits for the SSH client to respond (300 seconds by default). If the interval is > **300**, the tool will warn about it; if its < **300** but > **100**, the tool will just notify about it.  
 
-  `ip ssh time-out 180`  
+  `(config)# ip ssh time-out 180`  
 
 * Maxstartups
   > Sets the maximum concurrent sessions allowed on a SSH. If the sessions number is > **5**, the tool will notify about it.  
 
-  `ip ssh maxstartups 2`  
+  `(config)# ip ssh maxstartups 2`  
 
 * Inbound and outbound protocols on lines
   > Defines which protocols to use to connect to a specific line of the router. If the protocol is defined and it is neither **SSH** nor **none**, the tool will notify about it.  
@@ -151,41 +151,53 @@ The tool makes following checks related to DHCP snooping:
 * Global status  
   > Globally enable DHCP snooping. 
  
-  `ip dhcp snooping`  
+  `(config)# ip dhcp snooping`  
 
 * Included vlans  
   > Enable DHCP snooping for vlan 13   
 
-  `ip dhcp snooping vlan 13`  
+  `(config)# ip dhcp snooping vlan 13`  
 
 * Limit rate on interface  
   > Cisco recommends an untrusted rate limit of not more than 100 packets per second (pps). If it is more, the tool will notify about it.  
 
-  `ip dhcp snooping limit rate 10`  
+  `(config-if)# ip dhcp snooping limit rate 10`  
 
 * Сomparison vlanmap and interface type
   > In case if interface is not trusted according to vlanmap, but marked as trusted, the tool will warn about it.  
 
-  `ip dhcp snooping trust`  
+  `(config-if)# ip dhcp snooping trust`  
 
+***
 
-### Defense from arp spoofing
-* arp inspection
-	- Description  
-feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table   
-	- Syntax  
-`(config)#ip arp inspection vlan 13` - enable arp inspection for vlan 13
-	- if we are using ACL instead of DHCP snooping table  
-`(config)#arp access-list <name>`
-* source guard
-	- Description  
-feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table  
-	- Syntax  
-`(config-if)# ip verify source port-security`
-	- without DHCP snooping table  
-`(config)# ip source binding <mac.add.ress> vlan <id> <IP.add.re.ss> interface <name>`
-* Check realization:  
-TODO
+### Defense from ARP spoofing
+#### ARP inspection  
+  > Feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table  
+
+  * Global status  
+
+    `(config)# ip arp inspection vlan 13`  
+    > Enable arp inspection for vlan 13. 
+  
+    or  
+
+    `(config)# arp access-list <name>`  
+    > In case if we are using ACL instead of DHCP snooping table.  
+
+#### Source guard
+  > Feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table.  
+  
+  * Interface status  
+
+    `(config-if)# ip verify source port-security`  
+    > Enable arp inspection for vlan 13.
+
+    or  
+  
+    `(config)# ip source binding <mac.add.ress> vlan <id> <IP.add.re.ss> interface <name>`  
+    > Without DHCP snooping table.  
+
+***
 
 ### Port-security
 * Description  
