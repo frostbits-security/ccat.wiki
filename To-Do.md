@@ -3,8 +3,6 @@
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
-  - [x] arp inspection  
-  - [x] source guard  
   - [x] Port-security 
   - [x] VLAN settings  
   - [ ] Проверки с IPv6 L2  
