@@ -175,14 +175,14 @@ The tool makes following checks related to DHCP snooping:
   > Feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table  
 
   * Global status  
+    > Enable arp inspection for vlan 13.  
 
     `(config)# ip arp inspection vlan 13`  
-    > Enable arp inspection for vlan 13. 
   
-    or  
+  * Сomparison vlanmap and interface type
+    > In case if interface is not trusted according to vlanmap, but marked as trusted, the tool will warn about it.  
 
-    `(config)# arp access-list <name>`  
-    > In case if we are using ACL instead of DHCP snooping table.  
+    `(config-if)# ip arp inspection trust`  
 
 #### Source guard
   > Feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table.  
@@ -190,7 +190,7 @@ The tool makes following checks related to DHCP snooping:
   * Interface status  
 
     `(config-if)# ip verify source port-security`  
-    > Enable arp inspection for vlan 13.
+    > Enable source guard on interface.
 
     or  
   
