@@ -79,4 +79,4 @@ Checks result colors
 `0` - bad (red)  
 `1` - warning (yellow)  
 `2` - good (green)  
-`3` - neutral (white)  
+`3` - neutral (white (black in html))  
