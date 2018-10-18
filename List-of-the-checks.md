@@ -153,8 +153,8 @@ The tool makes following checks related to DHCP snooping:
  
   `(config)# ip dhcp snooping`  
 
-* Included vlans  
-  > Enable DHCP snooping for vlan 13   
+* Included VLANs  
+  > Enable DHCP snooping for VLAN 13   
 
   `(config)# ip dhcp snooping vlan 13`  
 
@@ -175,7 +175,7 @@ The tool makes following checks related to DHCP snooping:
   > Feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table  
 
   * Global status  
-    > Enable arp inspection for vlan 13.  
+    > Enable arp inspection for VLAN 13.  
 
     `(config)# ip arp inspection vlan 13`  
   
@@ -196,6 +196,115 @@ The tool makes following checks related to DHCP snooping:
   
     `(config)# ip source binding <mac.add.ress> vlan <id> <IP.add.re.ss> interface <name>`  
     > Without DHCP snooping table.  
+
+***
+
+### VLAN settings
+#### Native VLAN
+  > All packets from interfaces with no VLAN and 802.1 (standart ethernet) packets arriving at 802.1Q trunk are automatically assigned to native VLAN. Native VLAN sent through trunk are also sent as 802.1 packets (no 802.1Q headers). By default, native VLAN number is 1, but custom native VLAN is possible.  
+
+  * Native VLAN number  
+    > **SOON**: If native VLAN number was changed - the tool will notify about it.  
+
+    `(config-if)# switchport trunk native vlan 7`  
+
+#### VLAN type (access/trunk)  
+  > Access - receives 802.1 packets and sends them to this interface's VLAN. Trunk - receives 802.1q, packets and sends them corresponding VLAN, if 802.1 packet is receiver, sends it to native VLAN.   
+
+  * Static VLAN type  
+    > Define stricly VLAN type instead of dynamic mode.  
+
+    `(config-if)# switchport access vlan 11`  
+    `(config-if)# switchport mode trunk`
+
+  * Insecure configuration example:  
+    > **SOON**: Also it is possible to set interface to automatically switch between trunk and access (dynamic) modes, but it is very bad security choice.  
+
+    `(config-if)# switchport mode dynamic desirable`  
+    > It  will configure the port to try and become a trunk link by sending a request to the other end of the wire requesting to become a trunk port.  
+
+    or  
+
+    `(config-if)# switchport mode dynamic auto`  
+    > It will configure the port to accept incoming negotiation and will accept becoming either a trunk or an access port.  
+
+#### VLAN hopping  
+  > Type of attack, in which attacker can comminicate with hosts in other VLAN.  
+
+  * Protection  
+    > **SOON**: To protect from VLAN hopping attack we recommend not to use native VLAN. In case if you REALLY need it - tag native VLAN on trunk.  
+
+    `(config)# vlan dot1q tag native`  
+
+***
+
+### Best pratice on DHCP/ARP/VLAN  
+* Use ARP inspection and source guard with DHCP snooping.  
+* Split network to VLAN.  
+* Use only static interface type (trunk/access).  
+* Do not use native VLAN.  
+
+***
+
+### VLAN Trunking Protocol (VTP) (default, global)
+VTP distributes VLAN settings through all switches in the domain.  
+
+* Global status  
+`(config)#vtp domain`  
+`(config)#vtp mode`  
+* Check realization:  
+Is VTP enabled?  
+Does VTP domain exist?  
+What type of VTP mode is used?  
+
+***
+
+### DTP (default, interface)  
+The Dynamic Trunking Protocol (DTP) is used to negotiate forming a trunk between two Cisco devices.  
+* Syntax  
+`(config-if)# switchport nonegotiate`    
+* Check realization:  
+Is DTP enabled?
+
+***
+
+### CDP and LLDP (default, global/local)
+* Description  
+Device discovery protocol. It allows network management applications to automatically discover and learn about other devices connected to the network.
+* Syntax  
+`(config)# no cdp run`    
+`(config-if)# no cdp enable`    
+`(config-if)# lldp run`    
+* Check realization:  
+Is CDP enabled?  
+Is LLDP enabled?
+
+***
+
+### STP (default)  
+#### BPDUGuard (global, interface)
+* Description  
+The feature prevents loops by moving a nontrunking port into an errdisable state.
+* Syntax  
+`(config)#  spanning-tree portfast bpduguard default`    
+* Check realization:  
+Is the BPDU guard disabled?   
+#### Portfast (global, interface)
+* Description  
+The feature, which disables spanning tree on a port.
+* Syntax  
+`(config)# spanning-tree portfast default`    
+* Check realization:  
+What interface mode does use?   
+Is Portfast enabled?  
+Is Portfast enabled on trunk port?  
+#### Loop Guard (global)
+* Description  
+Loop guard helps prevent bridging loops. 
+* Syntax  
+`(config)# spanning-tree loopguard default`    
+* Check realization:  
+ Is the Loop Guard disabled?      
 
 ***
 
@@ -226,41 +335,16 @@ The tool makes following checks related to port-security:
 
 ***
 
-### Vlans settings
-* native vlan
-	- Description  
-all packets from interfaces with no vlan and 802.1 (standart ethernet) packets arriving at 802.1Q trunk are automatically assigned to native vlan  
-native vlan sent through trunk are also sent as 802.1 packets (no 802.1Q headers)  
-by default native vlan is vlan 1, but custom native vlan is possible:
-	- Syntax  
-`(config-if)#switchport trunk native vlan 7`
-* access/trunk  
-	- Description  
-access - receives 802.1 packets and sends them to this interface's vlan. 
-trunk - receives 802.1q, packets and sends them corresponding vlan, if 802.1 packet is receiver, sends it to native vlan.
-You can set interface to automatically switch between trunk and access (dynamic), but this is very bad security choice
-	- Syntax  
-`(config-if)#switchport access vlan 11`  
-`(config-if)#switchport mode trunk`
-	- Bad configuration example: 
-`(config-if)#switchport mode dynamic desirable`  
-`(config-if)#switchport mode dynamic auto`
-* Защита от vlan hopping
-	- Description    
-vlan hopping - attack, in which attacker can comminicate with hosts in other vlan.
-	- Protection  
-To protect from vlan hopping we recommend not to use native vlan, if you REALLY need it - tag native vlan on trunk
-	- Syntax    
-`(config)#vlan dot1q tag native` - native vlan tagging
+### Unused interface
+* Description  
+It is interface without any settings
+* Syntax  
+`(config-if)# shutdown`    
 * Check realization:  
-TODO
+Is the interface unused?   
+Is the interface disabled?   
 
-### Best pratice on vlan/arp/dhcp
-* use arp inspection and source guard with dhcp snooping
-* split network to vlans
-* only static interface type (trunk/access)
-* do not use native vlan  
-
+***
 
 ### IPv6 First Hop Security
 [Cisco wiki](http://docwiki.cisco.com/wiki/FHS)  
@@ -342,68 +426,7 @@ Traffic storm control monitors incoming traffic levels and allows to prevent bro
 Does level of storm control appropriate?  
 What type of traffic does monitor Storm Control?  
 
-### VTP (default, global)
-* Description  
-VLAN Trunk Protocol (VTP) distributes VLAN settings through all switches in the domain.
-* Syntax  
-`(config)#vtp domain`    
-`(config)#vtp mode`    
-* Check realization:
-Is VTP enabled?  
-Does VTP domain exist?  
-What type of VTP mode is used?  
 
-### DTP (default, interface)  
-The Dynamic Trunking Protocol (DTP) is used to negotiate forming a trunk between two Cisco devices.  
-* Syntax  
-`(config-if)# switchport nonegotiate`    
-* Check realization:  
-Is DTP enabled?
-
-### CDP and LLDP (default, global/local)
-* Description  
-Device discovery protocol. It allows network management applications to automatically discover and learn about other devices connected to the network.
-* Syntax  
-`(config)# no cdp run`    
-`(config-if)# no cdp enable`    
-`(config-if)# lldp run`    
-* Check realization:  
-Is CDP enabled?  
-Is LLDP enabled?
-
-### Unused interface
-* Description  
-It is interface without any settings
-* Syntax  
-`(config-if)# shutdown`    
-* Check realization:  
-Is the interface unused?   
-Is the interface disabled?   
-
-### STP (default)  
-#### BPDUGuard (global, interface)
-* Description  
-The feature prevents loops by moving a nontrunking port into an errdisable state.
-* Syntax  
-`(config)#  spanning-tree portfast bpduguard default`    
-* Check realization:  
-Is the BPDU guard disabled?   
-#### Portfast (global, interface)
-* Description  
-The feature, which disables spanning tree on a port.
-* Syntax  
-`(config)# spanning-tree portfast default`    
-* Check realization:  
-What interface mode does use?   
-Is Portfast enabled?  
-Is Portfast enabled on trunk port?  
-#### Loop Guard (global)
-* Description  
-Loop guard helps prevent bridging loops. 
-* Syntax  
-`(config)# spanning-tree loopguard default`    
-* Check realization:  
- Is the Loop Guard disabled?      
 
 
 
