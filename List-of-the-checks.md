@@ -257,12 +257,13 @@ What type of VTP mode is used?
 
 ***
 
-### DTP (default, interface)  
-The Dynamic Trunking Protocol (DTP) is used to negotiate forming a trunk between two Cisco devices.  
-* Syntax  
-`(config-if)# switchport nonegotiate`    
-* Check realization:  
-Is DTP enabled?
+### Dynamic Trunking Protocol (DTP)  
+DTP is used to negotiate forming a trunk between two Cisco devices. By default, DTP is enabled.
+  
+* Interface status  
+  > A general best practice is to turn off DTP if it is not really needed. The following command enables DTP on interface.  
+
+  `(config-if)# switchport nonegotiate`  
 
 ***
 
