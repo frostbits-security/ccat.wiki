@@ -200,16 +200,30 @@ The tool makes following checks related to DHCP snooping:
 ***
 
 ### Port-security
-* Description  
-Feature prevents DHCP starvation (ip address pool overflow)
-* Syntax  
-`(config-if)#switchport port-security` - enable option  
-`(config-if)#switchport port-security maximum 4` - 4 mac adresses per interface  
-`(config-if)#switchport port-security violation restrict` - on violation ignore frames from excess mac  
-`(config-if)#switchport port-security violation shutdown` - on violation shutdown interface  
-`(config-if)#switchport port-security mac-address sticky` - interface remembers allowed mac addresses  
-* Check realization:  
-TODO
+This feature protects type of attacks, when an attacker can mount a DoS attack against infrastructure devices by using MAC flooding to cause MAC address table exhaustion, as well as other Layer 2 Content Addressable Memory (CAM) overflow attacks.  
+
+The tool makes following checks related to port-security:  
+
+* Interface status  
+  > Enable port-security on interface.  
+
+  `(config-if)# switchport port-security`  
+
+* Maximum for mac-address port-security  
+  > Maximum number, that can be specified as tool key **--max_number_mac**. By default, the value is 10.  
+
+  `(config-if)# switchport port-security maximum 4`  
+
+* Violation type  
+  > Cisco configuration has 3 violation types: _protect_, _restrict_ and _shutdown_. By default, violation type is **shutdown**. _Protect_ type is considered less secure.  
+
+  `(config-if)# switchport port-security violation restrict`  
+
+* Aging time  
+  > This provides for a MAC address to be removed from being learned after a configured amount of time (in minutes). By default, aging is disabled and addresses are not deleted unless the device is rebooted or the MAC addresses are cleared through a removal command being issued. If aging time is more than 20 minutes - the tool will notify about it.  
+
+  `(config-if)# switchport port-security aging time 2`
+
 
 ### Vlans settings
 * native vlan
