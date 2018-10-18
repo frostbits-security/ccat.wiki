@@ -221,12 +221,10 @@ The tool makes following checks related to DHCP snooping:
     > **SOON**: Also it is possible to set interface to automatically switch between trunk and access (dynamic) modes, but it is very bad security choice.  
 
     `(config-if)# switchport mode dynamic desirable`  
-    > It  will configure the port to try and become a trunk link by sending a request to the other end of the wire requesting to become a trunk port.  
-
+    
     or  
-
+    
     `(config-if)# switchport mode dynamic auto`  
-    > It will configure the port to accept incoming negotiation and will accept becoming either a trunk or an access port.  
 
 #### VLAN hopping  
   > Type of attack, in which attacker can comminicate with hosts in other VLAN.  
