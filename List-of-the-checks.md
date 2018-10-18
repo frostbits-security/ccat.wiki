@@ -222,8 +222,9 @@ The tool makes following checks related to port-security:
 * Aging time  
   > This provides for a MAC address to be removed from being learned after a configured amount of time (in minutes). By default, aging is disabled and addresses are not deleted unless the device is rebooted or the MAC addresses are cleared through a removal command being issued. If aging time is more than 20 minutes - the tool will notify about it.  
 
-  `(config-if)# switchport port-security aging time 2`
+  `(config-if)# switchport port-security aging time 2`  
 
+***
 
 ### Vlans settings
 * native vlan
