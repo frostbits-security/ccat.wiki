@@ -11,7 +11,6 @@
     - [x] RA guard 
     - [x] DHCPv6 guard
   - [x] VTP  
-  - [x] DTP  
   - [x] Storm-control  
   - [x] STP  
   - [x] CDP  
