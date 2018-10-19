@@ -245,7 +245,7 @@ The tool makes following checks related to DHCP snooping:
 ***
 
 ### VLAN Trunking Protocol (VTP)  
-VTP distributes VLAN settings through all switches in the domain.  
+VTP distributes VLAN settings through all switches in the domain. By default, VTP is **enabled**.  
 
 * Global status (mode)  
   > By default, VTP is enabled in **server** mode. As a best practice, deploying VTP in transparent mode for better VLAN control, security, and manageability is recommended.  
@@ -261,7 +261,7 @@ VTP distributes VLAN settings through all switches in the domain.
 ***
 
 ### Dynamic Trunking Protocol (DTP)  
-DTP is used to negotiate forming a trunk between two Cisco devices. By default, DTP is enabled.
+DTP is used to negotiate forming a trunk between two Cisco devices. By default, DTP is **enabled**.
   
 * Interface status  
   > A general best practice is to turn off DTP if it is not really needed. The following command enables DTP on interface.  
