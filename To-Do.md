@@ -11,9 +11,7 @@
     - [x] destination guard 
     - [x] RA guard 
     - [x] DHCPv6 guard 
-  - [x] Storm-control  
-  - [x] STP  
-  - [x] CDP  
+  - [x] Storm-control   
   - [ ] IPSEC  
     - [ ] ike version   
 - [x] Checks withous `vlanmap`
@@ -22,9 +20,6 @@
 - [ ] Обернуть в установщик (setup.py)  
 - [ ] Система оценки результата   
 - [ ] Парсинг описания вланов по словарю с попыткой автоматом назначить критичность 
-- [x] Check if unused services are disabled  
-  *Необходимо проверить, что из этого выкл. по умолчанию в новых версиях и тогда просто выводить ворнинг о том, что возможно используется. Или самим чекать версию и вывадить правильные алерты*
-  - [x] Link Layer Discovery Protocol
 
 # Future tasks
 - [ ] Add support of https://github.com/CiscoPSIRT/openVulnAPI
