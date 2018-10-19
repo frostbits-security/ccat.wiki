@@ -4,7 +4,7 @@
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
-  - [ ] Проверки с IPv6 L2  
+  - [ ] IPv6 L2 checks  
       [ ! ] packet fragmentation  
     - [x] snooping  
     - [x] source guard
@@ -15,7 +15,7 @@
   - [x] STP  
   - [x] CDP  
   - [ ] IPSEC  
-    - [ ] ike версия   
+    - [ ] ike version   
 - [x] Checks withous `vlanmap`
 	- [x] global options
 - [x] Checks with `vlanmap`  
