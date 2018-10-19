@@ -9,8 +9,7 @@
     - [x] source guard
     - [x] destination guard 
     - [x] RA guard 
-    - [x] DHCPv6 guard
-  - [x] VTP  
+    - [x] DHCPv6 guard 
   - [x] Storm-control  
   - [x] STP  
   - [x] CDP  
@@ -20,7 +19,6 @@
 	- [x] global options
 - [x] Checks with `vlanmap`  
 - [ ] Обернуть в установщик (setup.py)  
-- [x] Firmware version dependent options  
 - [ ] Система оценки результата   
 - [ ] Парсинг описания вланов по словарю с попыткой автоматом назначить критичность 
 - [x] Check if unused services are disabled  
