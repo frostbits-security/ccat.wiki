@@ -244,16 +244,19 @@ The tool makes following checks related to DHCP snooping:
 
 ***
 
-### VLAN Trunking Protocol (VTP) (default, global)
+### VLAN Trunking Protocol (VTP)  
 VTP distributes VLAN settings through all switches in the domain.  
 
-* Global status  
-`(config)#vtp domain`  
-`(config)#vtp mode`  
-* Check realization:  
-Is VTP enabled?  
-Does VTP domain exist?  
-What type of VTP mode is used?  
+* Global status (mode)  
+  > By default, VTP is enabled in **server** mode. As a best practice, deploying VTP in transparent mode for better VLAN control, security, and manageability is recommended.  
+
+  `(config)# vtp mode transparent`  
+  > A VTP transparent switch does not advertise its VLAN configuration and does not synchronize its VLAN configuration based on received advertisements.  
+
+  Also you just can disable VTP at all by following command.
+
+  `(config)# vtp mode off`  
+  > The same manner as a VTP transparent switch, except that it does not forward VTP advertisements on trunks.  
 
 ***
 
