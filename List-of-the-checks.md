@@ -170,7 +170,9 @@ The tool makes following checks related to DHCP snooping:
 
 ***
 
-### Defense from ARP spoofing
+### Defense from ARP spoofing  
+A Man-In-The-Middle attack which achieves when an attacker poisons the ARP cache of two devices with the MAC address of their Ethernet NIC (Network Interface Card).  
+
 #### ARP inspection  
   > Feature, binds mac-ip to an interface, using DHCP snooping ip-mac binding table  
 
@@ -270,43 +272,66 @@ DTP is used to negotiate forming a trunk between two Cisco devices. By default, 
 
 ***
 
-### CDP and LLDP (default, global/local)
-* Description  
-Device discovery protocol. It allows network management applications to automatically discover and learn about other devices connected to the network.
-* Syntax  
-`(config)# no cdp run`    
-`(config-if)# no cdp enable`    
-`(config-if)# lldp run`    
-* Check realization:  
-Is CDP enabled?  
-Is LLDP enabled?
+### Cisco Discovery Protocol (CDP) and Link Layer Discovery Protocol (LLDP)  
+Device discovery protocols. They allow network management applications to automatically discover and learn about other devices connected to the network. Attacker can use these technologies to collect information about network, so we recommend to disable discovery protocols.  
 
+* Global status  
+  > By default, CDP is **enabled**, but LLDP is **disabled**.   
+
+  `(config)# no cdp run`  
+  `(config)# no lldp run`  
+
+* Interface status  
+  > Also, CDP protocol might be disabled on a single interface.   
+
+  `(config-if)# no cdp enable`  
+ 
 ***
 
-### STP (default)  
-#### BPDUGuard (global, interface)
-* Description  
-The feature prevents loops by moving a nontrunking port into an errdisable state.
-* Syntax  
-`(config)#  spanning-tree portfast bpduguard default`    
-* Check realization:  
-Is the BPDU guard disabled?   
-#### Portfast (global, interface)
-* Description  
-The feature, which disables spanning tree on a port.
-* Syntax  
-`(config)# spanning-tree portfast default`    
-* Check realization:  
-What interface mode does use?   
-Is Portfast enabled?  
-Is Portfast enabled on trunk port?  
-#### Loop Guard (global)
-* Description  
-Loop guard helps prevent bridging loops. 
-* Syntax  
-`(config)# spanning-tree loopguard default`    
-* Check realization:  
- Is the Loop Guard disabled?      
+### Spanning Tree Protocol (STP)
+Protocol, that prevents logical loops in switched networks with redundant links. By default, STP is **enabled**.  
+
+#### Portfast  
+The command has two effects: ports that come up are put directly in the forwarding STP mode, instead of going through the learning and listening process AND the switch never generates a TCN when a port configured for portfast goes up or down.  
+
+(_This feature should not be necessary for server ports. It should definitely be avoided on ports that lead to hubs or other bridges. A port that directly transitions to forwarding state on a redundant link can cause temporary bridging loops._)  
+
+* Global status  
+  > By default, portfast is disabled globally.  
+  
+  `(config)# spanning-tree portfast default`  
+
+* Status on access interface  
+  > Portfast should be enabled, so if it is not - the tool will warn about it.
+  
+  `(config-if)# spanning-tree portfast`  
+
+* Status on trunk interface  
+  > Due to potential loops between 2 switches portfast should be disabled, and if it is not - the tool will warn about it.  
+  
+  `(config-if)# spanning-tree portfast disable`  
+
+#### BPDU Guard  
+
+Since STP does not implement any authentication or encryption to protect the exchange of BPDUs, it is vulnerable to unauthorized participation and attacks, as highlighted earlier. The BPDU Guard feature restricts participation in spanning tree. BPDU can be configured per port or globally.  
+
+* Global status  
+  > In this case BPDU Guard is only effective on ports in the operational PortFast state. By default, BPDU guard is **disabled** globally.  
+
+  `(config)#  spanning-tree portfast bpduguard default`   
+ 
+* Status on access interface  
+  > BPDU Guard should be enabled, so if it is not - the tool will warn about it.
+  
+  `(config-if)# spanning-tree bpduguard enable`  
+
+#### Loop Guard  
+Loop guard checks if a root port or an alternate root port receives BPDUs. If the port is receiving BPDUs, loop guard puts the port into an inconsistent state until it starts receiving BPDUs again.  
+
+* Global status  
+  > By default, loop guard is **disabled**.  
+  
+  `(config)# spanning-tree loopguard default`  
 
 ***
 
