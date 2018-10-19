@@ -14,9 +14,7 @@
   - [x] Storm-control   
   - [ ] IPSEC  
     - [ ] ike version   
-- [x] Checks withous `vlanmap`
-	- [x] global options
-- [x] Checks with `vlanmap`  
+- [ ] Checks with `vlanmap`  
 - [ ] Обернуть в установщик (setup.py)  
 - [ ] Система оценки результата   
 - [ ] Парсинг описания вланов по словарю с попыткой автоматом назначить критичность 
