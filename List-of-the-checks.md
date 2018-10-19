@@ -264,7 +264,7 @@ VTP distributes VLAN settings through all switches in the domain. By default, VT
 DTP is used to negotiate forming a trunk between two Cisco devices. By default, DTP is **enabled**.
   
 * Interface status  
-  > A general best practice is to turn off DTP if it is not really needed. The following command enables DTP on interface.  
+  > A general best practice is to turn off DTP if it is not really needed. The following command prevents the port from generating DTP frames.  
 
   `(config-if)# switchport nonegotiate`  
 
