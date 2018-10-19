@@ -1,5 +1,6 @@
 # Global roadmap:  
-- [ ] Documentation
+- [ ] Visual graph of vlan connections  
+- [ ] Documentation  
 	- [ ] to document each function — what it does, what it takes to input, what it outputs
 	- [ ] to document function contents — what is the logic inside
 - [ ] To implement the following checks:
@@ -38,7 +39,6 @@
 - [ ] Syslog  
 - [ ] IPv6 bad policies
 - [ ] Automatically replace dangerous options to safe ones
-- [ ] Visual graph of vlan connections
 - [ ] Getting configs list by IP
 - [ ] Tool banner
 
