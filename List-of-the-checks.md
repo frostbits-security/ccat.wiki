@@ -454,8 +454,8 @@ TODO
 
 ***
 
-|Features | default| global|interface|
-| -- |:------:|:----| -:|
+|Feature|Default|Global|Interface|
+| -- |:------:|:----:|:-:|
 VTP|+|+||
 DTP|+||+|
 STORM|||+|
