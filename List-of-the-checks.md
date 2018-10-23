@@ -375,13 +375,12 @@ A traffic storm occurs when packets flood the LAN, creating excessive traffic an
 ***
 
 ### Unused interface
-* Description  
-It is interface without any settings
-* Syntax  
-`(config-if)# shutdown`    
-* Check realization:  
-Is the interface unused?   
-Is the interface disabled?   
+An interface without any settings.
+
+* Status  
+  > In a most situations enabled interfaces without settings may be cause of potential attacks. So, please, just disable them.
+
+  `(config-if)# shutdown`     
 
 ***
 
