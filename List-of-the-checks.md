@@ -198,6 +198,14 @@ A Man-In-The-Middle attack which achieves when an attacker poisons the ARP cache
     `(config)# ip source binding <mac.add.ress> vlan <id> <IP.add.re.ss> interface <name>`  
     > Without DHCP snooping table.  
 
+#### ARP proxy
+  > Technique that helps machines on a subnet reach remote subnets without configuring routing or a default gateway.  
+  
+  * Interface status  
+    > If ARP proxy is enabled - a machine can claim to be another in order to intercept packets.  
+  
+    `(config-if)# no ip proxy-arp`  
+
 ***
 
 ### VLAN settings
