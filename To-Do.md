@@ -27,7 +27,6 @@
 - [ ] NTP + NTP Authentication
 - [ ] Check SNMP options + легкий брут сообщества (?)
 - [ ] ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
-- [x] ARP Proxy - potentially dangerous (warning)
 - [ ] Syslog  
 - [ ] IPv6 bad policies
 - [ ] Automatically replace dangerous options to safe ones
