@@ -1,4 +1,4 @@
-# Function naming
+## Function naming
 
 - Standart name type - words are separated by underscores  
 `function_name`  
@@ -7,7 +7,9 @@
 - Quantity of undersores determines nesting level of subfunction. Ex: 2 for sub-subfunction  
 `__subfunctionName___subsubfunction_name`
 
-# Comments example
+***
+
+## Comments example
 
 - `STP interface options check`
 - `Input:`  
