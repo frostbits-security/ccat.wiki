@@ -10,8 +10,7 @@
     - [x] source guard
     - [x] destination guard 
     - [x] RA guard 
-    - [x] DHCPv6 guard 
-  - [x] Storm-control   
+    - [x] DHCPv6 guard   
   - [ ] IPSEC  
     - [ ] ike version   
 - [ ] Checks with `vlanmap`  
