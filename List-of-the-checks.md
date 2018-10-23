@@ -132,8 +132,7 @@ The tool makes following checks related to ssh:
 * Inbound and outbound protocols on lines
   > Defines which protocols to use to connect to a specific line of the router. If the protocol is defined and it is neither **SSH** nor **none**, the tool will notify about it.  
 
-  `(config-line)# transport input ssh`  
-  `(config-line)# transport output none`  
+  `(config-line)# transport {input | output} {ssh | none}`  
 
 * Inactive session timeout on lines  
   > Configures the inactive session timeout on the console port or the virtual terminal (in minutes + seconds). If the timeout is > **30** or **0** (disabled timeout), the tool will warn about it; if it is < **30** but > **15**, the tool will just notify about it.  
@@ -222,11 +221,7 @@ A Man-In-The-Middle attack which achieves when an attacker poisons the ARP cache
   * Insecure configuration example:  
     > **SOON**: Also it is possible to set interface to automatically switch between trunk and access (dynamic) modes, but it is very bad security choice.  
 
-    `(config-if)# switchport mode dynamic desirable`  
-    
-    or  
-    
-    `(config-if)# switchport mode dynamic auto`  
+    `(config-if)# switchport mode dynamic {desirable | auto}`  
 
 #### VLAN hopping  
   > Type of attack, in which attacker can comminicate with hosts in other VLAN.  
@@ -278,8 +273,7 @@ Device discovery protocols. They allow network management applications to automa
 * Global status  
   > By default, CDP is **enabled**, but LLDP is **disabled**.   
 
-  `(config)# no cdp run`  
-  `(config)# no lldp run`  
+  `(config)# no {cdp | lldp} run`   
 
 * Interface status  
   > Also, CDP protocol might be disabled on a single interface.   
@@ -362,6 +356,24 @@ The tool makes following checks related to port-security:
 
 ***
 
+### Storm Conrol  
+A traffic storm occurs when packets flood the LAN, creating excessive traffic and degrading network performance. The traffic storm control feature prevents LAN ports from being disrupted by a broadcast, multicast, or unicast traffic storm on physical interfaces.  
+
+* Interface status
+  > Traffic storm control is enabled by the following level commands, but if they are not specified - the tool will notify about it.  
+
+* Level  
+  > Specifies the threshold levels for broadcast, multicast, or unicast traffic, that can be specified as tool key **--storm_level**. By default, the value is 80.  
+
+  `(config-if)# storm-control {broadcast | multicast | unicast} level 50.00`  
+
+* Action  
+  > Specifies the action to take when a storm occurs on a port
+   
+  `(config-if)# storm-control action {shutdown | trap}` 
+    
+***
+
 ### Unused interface
 * Description  
 It is interface without any settings
@@ -440,20 +452,6 @@ ARP inspection analog
 `(config)# ipv6 source-guard attach-policy SG`  
 * Check realization:  
 TODO
-
-### Storm Conrol(interface)
-* Description  
-Traffic storm control monitors incoming traffic levels and allows to prevent broadcast storm. Also it can be sets up to prevent multicast and unicast storm.
-* Syntax  
-`(config-if)# storm-control broadcast level`    
-`(config-if)# storm-control multicast level`    
-`(config-if)# storm-control unicast level`    
-`(config-if)# storm-control action`     
-* Check realization:  
-Does level of storm control appropriate?  
-What type of traffic does monitor Storm Control?  
-
-
 
 
 
