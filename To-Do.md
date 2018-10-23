@@ -45,6 +45,13 @@ Should we add that?
   - Routing Protocol Authentication and Verification with Message Digest 5
 - HSRP
   - use MD5 authentication
+  > Служит для увеличения доступности шлюза по умолчанию. Объединяет     маршрутизаторы в группу и назначает им общий Ip-адрес.
+`interface: standby [group-number] ip [ip-address [secondary]]`
+*Возможна настройка аутентификации с помощью пароля.*
+Вся информация передается открытым текстом, установлен дефолтный пароль cisco. Имея параметры HSRP пакета, можно провести атаку, при этом роутер/L3 коммутатор злоумышленника станет активным. 
+Защита: подсчет контрольной суммы с солью(секретный ключ). 
+`interface: standby group authentication md5 key-string strongPASSWORD`  
+
 - BGP security features
   - TTL-based Security Protections
   - BGP Peer Authentication with MD5 (not password 7)
