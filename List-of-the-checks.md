@@ -241,7 +241,7 @@ A Man-In-The-Middle attack which achieves when an attacker poisons the ARP cache
 
 ***
 
-### Best pratice on DHCP/ARP/VLAN  
+### Best pratice for DHCP/ARP/VLAN  
 * Use ARP inspection and source guard with DHCP snooping.  
 * Split network to VLAN.  
 * Use only static interface type (trunk/access).  
