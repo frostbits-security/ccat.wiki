@@ -217,7 +217,7 @@ A Man-In-The-Middle attack which achieves when an attacker poisons the ARP cache
 
     `(config-if)# switchport trunk native vlan 7`  
 
-#### VLAN type (access/trunk)  
+#### Interface type (access/trunk)  
   > Access - receives 802.1 packets and sends them to this interface's VLAN. Trunk - receives 802.1q, packets and sends them corresponding VLAN, if 802.1 packet is receiver, sends it to native VLAN.   
 
   * Static VLAN type  
