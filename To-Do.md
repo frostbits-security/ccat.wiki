@@ -23,7 +23,7 @@
 - [ ] Filmware/device check in ExploitDB API
 - [ ] Output to html report commands to fix unused/dangerous options + copy button
 - [ ] Results filter in html  
-- [ ] User's password bruteforce   
+- [x] User's password bruteforce   
 - [ ] NTP + NTP Authentication
 - [ ] Check SNMP options + легкий брут сообщества (?)
 - [ ] ICMP Packet Filtering (Permit ICMP Echo (ping) from only trusted management stations)
