@@ -22,7 +22,7 @@
 - [ ] Add support of https://github.com/CiscoPSIRT/openVulnAPI
 - [ ] Filmware/device check in ExploitDB API
 - [ ] Output to html report commands to fix unused/dangerous options + copy button
-- [ ] Results filter in html  
+- [ ] Checks filter  
 - [x] User's password bruteforce   
 - [ ] NTP + NTP Authentication
 - [ ] Check SNMP options + легкий брут сообщества (?)
