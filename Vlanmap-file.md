@@ -11,7 +11,7 @@ A JSON file with vlan numbers, supports ranges like "15-20" (inclusive)
 {
 	"dmz": [1,5,7],
 	"management": [3,"15-20",2,4],
-	"others": [8,9,10]
+	"other": [8,9,10]
 } 
 ```
 
